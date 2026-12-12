@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0284c7" />
+    <meta name="description"
+          content="Free online Regula Falsi Calculator (False Position Method) by MAYVES v1.0 — compute roots step by step with an iteration table, round-off control, formula substitution inspector, and interactive secant graph." />
+    <meta name="keywords"
+          content="regula falsi calculator, false position method calculator, regula falsi method step by step, numerical methods calculator, root finding calculator, MAYVES v1.0" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Regula Falsi Calculator (False Position Method) — MAYVES v1.0" />
+    <meta property="og:description"
+          content="Interactive Regula Falsi Calculator with 9-column step-by-step iteration matrix, worksheet round-off mode, clickable formula derivations, and secant chord graph." />
+    <meta property="og:type" content="website" />
+    <title>Regula Falsi Calculator (False Position Method) — MAYVES v1.0</title>
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "Regula Falsi Calculator — MAYVES v1.0",
+          "alternateName": "False Position Method Calculator",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web, Windows, macOS, Android, iOS",
+          "description": "Online Regula Falsi (False Position) numerical root-finding calculator with step-by-step iterations, round-off engine, formula inspector, and interactive secant visualization.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+    </script>
+    <link rel="icon"
+          type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1324'/%3E%3Ccircle cx='32' cy='32' r='22' stroke='%2322d3ee' stroke-width='3' stroke-dasharray='6 4' fill='none'/%3E%3Cpath d='M12 44C22 43 32 32 52 14' stroke='%2338bdf8' stroke-width='4.5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='32' r='6.5' fill='%2322d3ee'/%3E%3C/svg%3E" />
+    <link rel="manifest" id="appManifest" href="#" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@600;700;800&display=swap"
+          rel="stylesheet" />
+    <style>
+         /* ==========================================================================
+        1. DESIGN TOKENS — MAYVES v1.0 CYBER-QUANTUM TELEMETRY PALETTE
+        ========================================================================== */
+         :root,
+         [data-theme="light"] {
+             --bg-canvas: #f2f7fd;
+             --grid-line: rgba(14, 116, 144, 0.065);
+             --bg-surface: #ffffff;
+             --bg-elevated: #f7fbff;
+             --bg-inset: #eef5fc;
+             --bg-hover: #e5f1fd;
+             --border-hairline: rgba(14, 116, 144, 0.14);
+             --border-strong: rgba(14, 116, 144, 0.26);
+             --border-focus: #0284c7;
+             --text-primary: #0b192c;
+             --text-secondary: #334e68;
+             --text-muted: #627d98;
+             --accent-cyan: #0284c7;
+             --accent-cyan-bright: #06b6d4;
+             --accent-cobalt: #2563eb;
+             --accent-grad: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+             --accent-soft: rgba(2, 132, 199, 0.1);
+             --accent-border: rgba(2, 132, 199, 0.34);
+             --accent-glow: 0 0 18px rgba(6, 182, 212, 0.24);
+             --emerald: #059669;
+             --emerald-soft: rgba(5, 150, 105, 0.11);
+             --emerald-border: rgba(5, 150, 105, 0.32);
+             --rose: #e11d48;
+             --rose-soft: rgba(225, 29, 72, 0.1);
+             --rose-border: rgba(225, 29, 72, 0.32);
+             --amber: #d97706;
+             --amber-soft: rgba(217, 119, 6, 0.12);
+             --amber-border: rgba(217, 119, 6, 0.32);
+             --row-even: #ffffff;
+             --row-odd: #f2f8ff;
+             --col-highlight: rgba(6, 182, 212, 0.085);
+             --row-highlight: rgba(37, 99, 235, 0.09);
+             --cell-active-bg: rgba(6, 182, 212, 0.17);
+             --shadow-panel: 0 2px 6px rgba(11, 25, 44, 0.04), 0 12px 28px -8px rgba(2, 132, 199, 0.12);
+             --radius-sm: 8px;
+             --radius-md: 11px;
+             --radius-lg: 15px;
+             --radius-xl: 18px;
+             --font-display: "Space Grotesk", "Inter", sans-serif;
+             --font-ui: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+             --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+         }
+
+         [data-theme="dark"] {
+             --bg-canvas: #060b16;
+             --grid-line: rgba(34, 211, 238, 0.06);
+             --bg-surface: #0b1324;
+             --bg-elevated: #0f1930;
+             --bg-inset: #080e1c;
+             --bg-hover: #142240;
+             --border-hairline: rgba(34, 211, 238, 0.16);
+             --border-strong: rgba(34, 211, 238, 0.28);
+             --border-focus: #22d3ee;
+             --text-primary: #eaf4ff;
+             --text-secondary: #9fb7d4;
+             --text-muted: #647fa1;
+             --accent-cyan: #22d3ee;
+             --accent-cyan-bright: #38bdf8;
+             --accent-cobalt: #60a5fa;
+             --accent-grad: linear-gradient(135deg, #0891b2 0%, #2563eb 100%);
+             --accent-soft: rgba(34, 211, 238, 0.14);
+             --accent-border: rgba(34, 211, 238, 0.38);
+             --accent-glow: 0 0 22px rgba(34, 211, 238, 0.28);
+             --emerald: #34d399;
+             --emerald-soft: rgba(52, 211, 153, 0.14);
+             --emerald-border: rgba(52, 211, 153, 0.36);
+             --rose: #fb7185;
+             --rose-soft: rgba(251, 113, 133, 0.14);
+             --rose-border: rgba(251, 113, 133, 0.36);
+             --amber: #fbbf24;
+             --amber-soft: rgba(251, 191, 36, 0.14);
+             --amber-border: rgba(251, 191, 36, 0.36);
+             --row-even: #0b1324;
+             --row-odd: #0f1a31;
+             --col-highlight: rgba(34, 211, 238, 0.09);
+             --row-highlight: rgba(56, 189, 248, 0.12);
+             --cell-active-bg: rgba(34, 211, 238, 0.22);
+             --shadow-panel: 0 4px 12px rgba(0, 0, 0, 0.45), 0 14px 34px -8px rgba(6, 182, 212, 0.16);
+         }
+
+         /* ==========================================================================
+        2. GLOBAL RESET & QUANTUM GRID CANVAS
+        ========================================================================== */
+         *, *::before, *::after {
+             box-sizing: border-box;
+             margin: 0;
+             padding: 0;
+         }
+
+         html {
+             font-size: 14.5px;
+             scroll-behavior: smooth;
+         }
+
+         body {
+             font-family: var(--font-ui);
+             background-color: var(--bg-canvas);
+             background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+             background-size: 26px 26px;
+             color: var(--text-primary);
+             line-height: 1.48;
+             min-height: 100vh;
+             overflow-x: hidden;
+             transition: background-color 0.25s ease, color 0.25s ease;
+         }
+
+         .mono {
+             font-family: var(--font-mono);
+             font-variant-numeric: tabular-nums;
+         }
+
+         /* ==========================================================================
+        3. TOP TELEMETRY HEADER
+        ========================================================================== */
+         .top-bar {
+             position: sticky;
+             top: 0;
+             z-index: 40;
+             background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+             backdrop-filter: blur(14px);
+             -webkit-backdrop-filter: blur(14px);
+             border-bottom: 1px solid var(--border-strong);
+             box-shadow: 0 2px 16px rgba(2, 132, 199, 0.08);
+         }
+
+         .top-bar-inner {
+             max-width: 1520px;
+             margin: 0 auto;
+             padding: 0.78rem 1.35rem;
+             display: flex;
+             flex-wrap: wrap;
+             align-items: center;
+             justify-content: space-between;
+             gap: 0.85rem;
+         }
+
+         .brand-cluster {
+             display: flex;
+             align-items: center;
+             gap: 0.85rem;
+         }
+
+         .brand-emblem {
+             width: 40px;
+             height: 40px;
+             border-radius: var(--radius-md);
+             background: var(--accent-soft);
+             border: 1px solid var(--accent-border);
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             box-shadow: var(--accent-glow);
+             flex-shrink: 0;
+         }
+
+         .brand-title-line {
+             display: flex;
+             flex-wrap: wrap;
+             align-items: center;
+             gap: 0.5rem;
+         }
+
+         .brand-title {
+             font-family: var(--font-display);
+             font-size: 1.16rem;
+             font-weight: 800;
+             letter-spacing: 0.02em;
+             color: var(--text-primary);
+         }
+
+             .brand-title .accent {
+                 color: var(--accent-cyan);
+                 text-shadow: var(--accent-glow);
+             }
+
+         .brand-sub {
+             font-family: var(--font-mono);
+             font-size: 0.69rem;
+             font-weight: 600;
+             letter-spacing: 0.08em;
+             color: var(--text-muted);
+             text-transform: uppercase;
+             margin-top: 1px;
+         }
+
+         .hud-pill {
+             display: inline-flex;
+             align-items: center;
+             gap: 0.35rem;
+             padding: 0.22rem 0.62rem;
+             border-radius: 999px;
+             font-family: var(--font-mono);
+             font-size: 0.68rem;
+             font-weight: 700;
+             letter-spacing: 0.04em;
+             text-transform: uppercase;
+             border: 1px solid var(--border-hairline);
+             background: var(--bg-inset);
+             color: var(--text-secondary);
+         }
+
+             .hud-pill.ok {
+                 background: var(--emerald-soft);
+                 color: var(--emerald);
+                 border-color: var(--emerald-border);
+             }
+
+             .hud-pill.info {
+                 background: var(--accent-soft);
+                 color: var(--accent-cyan);
+                 border-color: var(--accent-border);
+             }
+
+             .hud-pill.warn {
+                 background: var(--rose-soft);
+                 color: var(--rose);
+                 border-color: var(--rose-border);
+             }
+
+         .top-actions {
+             display: flex;
+             flex-wrap: wrap;
+             align-items: center;
+             gap: 0.55rem;
+         }
+
+         /* ==========================================================================
+        4. BUTTONS & CONTROLS
+        ========================================================================== */
+         .btn {
+             display: inline-flex;
+             align-items: center;
+             justify-content: center;
+             gap: 0.42rem;
+             padding: 0.52rem 0.9rem;
+             border-radius: var(--radius-md);
+             font-family: var(--font-mono);
+             font-size: 0.74rem;
+             font-weight: 700;
+             letter-spacing: 0.04em;
+             text-transform: uppercase;
+             border: 1px solid var(--border-strong);
+             background: var(--bg-surface);
+             color: var(--text-primary);
+             cursor: pointer;
+             transition: all 0.16s ease;
+             user-select: none;
+             white-space: nowrap;
+         }
+
+             .btn:hover:not(:disabled) {
+                 border-color: var(--accent-cyan);
+                 background: var(--bg-hover);
+                 box-shadow: var(--accent-glow);
+             }
+
+             .btn:active:not(:disabled) {
+                 transform: translateY(1px);
+             }
+
+             .btn:disabled {
+                 opacity: 0.45;
+                 cursor: not-allowed;
+             }
+
+         .btn-cyber {
+             width: 100%;
+             padding: 0.72rem 1rem;
+             background: var(--accent-grad);
+             color: #ffffff;
+             border: 1px solid rgba(255, 255, 255, 0.22);
+             box-shadow: 0 4px 16px rgba(2, 132, 199, 0.34);
+         }
+
+             .btn-cyber:hover:not(:disabled) {
+                 filter: brightness(1.07);
+                 box-shadow: 0 6px 22px rgba(6, 182, 212, 0.46);
+             }
+
+         .btn-sm {
+             padding: 0.35rem 0.65rem;
+             font-size: 0.69rem;
+             border-radius: var(--radius-sm);
+         }
+
+         /* ==========================================================================
+        5. WORKSPACE LAYOUT & CYBER TELEMETRY PANELS
+        ========================================================================== */
+         .workspace {
+             max-width: 1520px;
+             margin: 0 auto;
+             padding: 1.25rem 1.35rem 2.5rem;
+             display: grid;
+             grid-template-columns: 375px minmax(0, 1fr);
+             gap: 1.25rem;
+             align-items: start;
+         }
+
+         @media (max-width: 1080px) {
+             .workspace {
+                 grid-template-columns: 1fr;
+             }
+         }
+
+         .panel-card {
+             position: relative;
+             background: var(--bg-surface);
+             border: 1px solid var(--border-hairline);
+             border-radius: var(--radius-xl);
+             box-shadow: var(--shadow-panel);
+             overflow: hidden;
+         }
+
+             .panel-card::before {
+                 content: "";
+                 position: absolute;
+                 top: 0;
+                 left: 0;
+                 right: 0;
+                 height: 2.5px;
+                 background: var(--accent-grad);
+                 opacity: 0.9;
+             }
+
+         .panel-header {
+             padding: 0.85rem 1.15rem;
+             background: var(--bg-elevated);
+             border-bottom: 1px solid var(--border-hairline);
+             display: flex;
+             flex-wrap: wrap;
+             align-items: center;
+             justify-content: space-between;
+             gap: 0.6rem;
+         }
+
+         .panel-title {
+             font-family: var(--font-mono);
+             font-size: 0.78rem;
+             font-weight: 700;
+             letter-spacing: 0.05em;
+             color: var(--accent-cyan);
+             display: flex;
+             align-items: center;
+             gap: 0.45rem;
+         }
+
+             .panel-title .idx {
+                 padding: 0.14rem 0.42rem;
+                 border-radius: 6px;
+                 background: var(--accent-soft);
+                 border: 1px solid var(--accent-border);
+                 color: var(--accent-cyan);
+                 font-size: 0.72rem;
+             }
+
+         .panel-body {
+             padding: 1.1rem 1.15rem;
+         }
+
+         .right-column {
+             display: flex;
+             flex-direction: column;
+             gap: 1.2rem;
+         }
+
+         /* ==========================================================================
+        6. LEFT SIDEBAR: INPUTS, CHIPS & BRACKET GUARD
+        ========================================================================== */
+         .form-group {
+             margin-bottom: 0.95rem;
+         }
+
+         .label-row {
+             display: flex;
+             align-items: center;
+             justify-content: space-between;
+             margin-bottom: 0.35rem;
+         }
+
+         .field-label {
+             font-size: 0.79rem;
+             font-weight: 700;
+             color: var(--text-primary);
+         }
+
+         .field-tag {
+             font-family: var(--font-mono);
+             font-size: 0.66rem;
+             font-weight: 700;
+             color: var(--accent-cyan);
+             letter-spacing: 0.04em;
+         }
+
+         .cyber-input,
+         .cyber-select {
+             width: 100%;
+             padding: 0.58rem 0.78rem;
+             border-radius: var(--radius-md);
+             background: var(--bg-inset);
+             border: 1px solid var(--border-strong);
+             color: var(--text-primary);
+             font-family: var(--font-mono);
+             font-size: 0.85rem;
+             font-weight: 500;
+             transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+         }
+
+             .cyber-input:focus,
+             .cyber-select:focus {
+                 outline: none;
+                 background: var(--bg-surface);
+                 border-color: var(--border-focus);
+                 box-shadow: 0 0 0 3px var(--accent-soft);
+             }
+
+         .token-grid {
+             display: grid;
+             grid-template-columns: repeat(5, 1fr);
+             gap: 0.36rem;
+             margin-top: 0.55rem;
+         }
+
+         .token-btn {
+             padding: 0.36rem 0.25rem;
+             border-radius: var(--radius-sm);
+             background: var(--bg-inset);
+             border: 1px solid var(--border-hairline);
+             color: var(--text-secondary);
+             font-family: var(--font-mono);
+             font-size: 0.72rem;
+             font-weight: 600;
+             cursor: pointer;
+             transition: all 0.14s ease;
+         }
+
+             .token-btn:hover {
+                 background: var(--accent-soft);
+                 border-color: var(--accent-border);
+                 color: var(--accent-cyan);
+             }
+
+         .divider-label {
+             margin: 1.05rem 0 0.65rem;
+             padding-top: 0.85rem;
+             border-top: 1px dashed var(--border-strong);
+             font-family: var(--font-mono);
+             font-size: 0.69rem;
+             font-weight: 700;
+             letter-spacing: 0.06em;
+             color: var(--accent-cyan);
+         }
+
+         .grid-2 {
+             display: grid;
+             grid-template-columns: 1fr 1fr;
+             gap: 0.68rem;
+         }
+
+         .input-badge-wrap {
+             position: relative;
+             display: flex;
+             align-items: center;
+         }
+
+             .input-badge-wrap .cyber-input {
+                 padding-right: 2.6rem;
+             }
+
+         .input-sub-tag {
+             position: absolute;
+             right: 0.55rem;
+             font-family: var(--font-mono);
+             font-size: 0.68rem;
+             font-weight: 600;
+             color: var(--text-muted);
+             pointer-events: none;
+         }
+
+         /* Bracket Guard Box */
+         .bracket-guard {
+             margin-top: 0.85rem;
+             padding: 0.8rem 0.9rem;
+             border-radius: var(--radius-lg);
+             background: var(--emerald-soft);
+             border: 1px solid var(--emerald-border);
+             transition: all 0.2s ease;
+         }
+
+             .bracket-guard.invalid {
+                 background: var(--rose-soft);
+                 border-color: var(--rose-border);
+             }
+
+         .guard-status {
+             font-family: var(--font-mono);
+             font-size: 0.71rem;
+             font-weight: 700;
+             color: var(--emerald);
+             line-height: 1.4;
+             margin-bottom: 0.55rem;
+         }
+
+         .bracket-guard.invalid .guard-status {
+             color: var(--rose);
+         }
+
+         .guard-readout {
+             background: var(--bg-surface);
+             border: 1px solid var(--border-hairline);
+             border-radius: var(--radius-md);
+             padding: 0.58rem 0.72rem;
+             display: flex;
+             flex-direction: column;
+             gap: 0.36rem;
+             font-family: var(--font-mono);
+             font-size: 0.74rem;
+         }
+
+         .guard-line {
+             display: flex;
+             align-items: center;
+             justify-content: space-between;
+             gap: 0.4rem;
+         }
+
+         .sign-pill {
+             padding: 0.12rem 0.48rem;
+             border-radius: 6px;
+             font-size: 0.65rem;
+             font-weight: 700;
+             letter-spacing: 0.04em;
+         }
+
+             .sign-pill.neg {
+                 background: var(--rose-soft);
+                 color: var(--rose);
+                 border: 1px solid var(--rose-border);
+             }
+
+             .sign-pill.pos {
+                 background: var(--emerald-soft);
+                 color: var(--emerald);
+                 border: 1px solid var(--emerald-border);
+             }
+
+         .guard-footer {
+             margin-top: 0.22rem;
+             padding-top: 0.36rem;
+             border-top: 1px solid var(--border-hairline);
+             display: flex;
+             justify-content: space-between;
+             align-items: center;
+             font-size: 0.71rem;
+             font-weight: 700;
+             color: var(--emerald);
+         }
+
+         .bracket-guard.invalid .guard-footer {
+             color: var(--rose);
+         }
+
+         /* ==========================================================================
+        7. [02] FORMULA & VALUE INSPECTOR
+        ========================================================================== */
+         .inspector-grid {
+             display: grid;
+             grid-template-columns: 1fr 1.15fr;
+             gap: 0.9rem;
+         }
+
+         @media (max-width: 820px) {
+             .inspector-grid {
+                 grid-template-columns: 1fr;
+             }
+         }
+
+         .inspector-box {
+             background: var(--bg-inset);
+             border: 1px solid var(--border-strong);
+             border-radius: var(--radius-lg);
+             padding: 0.85rem 1rem;
+             display: flex;
+             flex-direction: column;
+             justify-content: space-between;
+             min-height: 112px;
+         }
+
+         .inspector-box-top {
+             display: flex;
+             justify-content: space-between;
+             align-items: center;
+             font-family: var(--font-mono);
+             font-size: 0.68rem;
+             font-weight: 700;
+             letter-spacing: 0.05em;
+             color: var(--text-muted);
+         }
+
+             .inspector-box-top .tag {
+                 color: var(--accent-cyan);
+             }
+
+         .inspector-math {
+             margin: auto 0;
+             padding: 0.55rem 0;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             flex-wrap: wrap;
+             gap: 0.4rem;
+             font-family: "Times New Roman", Georgia, serif;
+             font-size: 1.24rem;
+             color: var(--text-primary);
+             text-align: center;
+         }
+
+         .frac-inline {
+             display: inline-flex;
+             flex-direction: column;
+             align-items: center;
+             font-size: 0.96rem;
+             margin: 0 0.18rem;
+         }
+
+             .frac-inline .num {
+                 padding: 0 0.3rem 0.16rem;
+                 border-bottom: 1.5px solid var(--text-primary);
+             }
+
+             .frac-inline .den {
+                 padding: 0.16rem 0.3rem 0;
+             }
+
+         .inspector-sub-val {
+             margin: auto 0;
+             padding: 0.55rem 0;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             flex-wrap: wrap;
+             gap: 0.45rem;
+             font-family: var(--font-mono);
+             font-size: 0.86rem;
+             color: var(--text-primary);
+             text-align: center;
+         }
+
+         .highlight-chip {
+             display: inline-block;
+             padding: 0.22rem 0.62rem;
+             border-radius: var(--radius-sm);
+             background: var(--cell-active-bg);
+             border: 1.5px solid var(--accent-cyan);
+             color: var(--accent-cyan);
+             font-weight: 800;
+             box-shadow: var(--accent-glow);
+         }
+
+         .derivation-strip {
+             margin-top: 0.8rem;
+             padding: 0.58rem 0.85rem;
+             border-radius: var(--radius-md);
+             background: var(--bg-elevated);
+             border: 1px solid var(--border-hairline);
+             display: flex;
+             flex-wrap: wrap;
+             align-items: center;
+             justify-content: space-between;
+             gap: 0.5rem;
+             font-family: var(--font-mono);
+             font-size: 0.74rem;
+             color: var(--text-secondary);
+         }
+
+             .derivation-strip strong {
+                 color: var(--accent-cyan);
+             }
+
+         /* ==========================================================================
+        8. [03] STEP-BY-STEP ITERATION MATRIX (HOLOGRAPHIC HIGHLIGHTS)
+        ========================================================================== */
+         .matrix-subbar {
+             padding: 0.55rem 1.15rem;
+             background: var(--bg-inset);
+             border-bottom: 1px solid var(--border-hairline);
+             display: flex;
+             flex-wrap: wrap;
+             justify-content: space-between;
+             align-items: center;
+             gap: 0.5rem;
+             font-family: var(--font-mono);
+             font-size: 0.69rem;
+             font-weight: 600;
+             color: var(--text-muted);
+         }
+
+         .matrix-wrap {
+             width: 100%;
+             overflow-x: auto;
+             max-height: 450px;
+             overflow-y: auto;
+         }
+
+         table.cyber-matrix {
+             width: 100%;
+             border-collapse: collapse;
+             text-align: center;
+             font-family: var(--font-mono);
+             font-variant-numeric: tabular-nums;
+             font-size: 0.84rem;
+         }
+
+             table.cyber-matrix thead th {
+                 position: sticky;
+                 top: 0;
+                 z-index: 6;
+                 background: var(--bg-elevated);
+                 color: var(--accent-cyan);
+                 font-weight: 700;
+                 font-size: 0.78rem;
+                 padding: 0.75rem 0.65rem;
+                 border-bottom: 1.5px solid var(--border-strong);
+                 border-right: 1px solid var(--border-hairline);
+                 cursor: pointer;
+                 user-select: none;
+                 transition: all 0.14s ease;
+                 white-space: nowrap;
+             }
+
+                 table.cyber-matrix thead th:hover {
+                     background: var(--accent-soft);
+                 }
+
+                 table.cyber-matrix thead th.active-col-header {
+                     background: var(--accent-grad);
+                     color: #ffffff;
+                     box-shadow: var(--accent-glow);
+                 }
+
+             table.cyber-matrix tbody tr:nth-child(even) {
+                 background: var(--row-even);
+             }
+
+             table.cyber-matrix tbody tr:nth-child(odd) {
+                 background: var(--row-odd);
+             }
+
+             table.cyber-matrix tbody td {
+                 padding: 0.66rem 0.65rem;
+                 border-bottom: 1px solid var(--border-hairline);
+                 border-right: 1px solid var(--border-hairline);
+                 color: var(--text-primary);
+                 cursor: pointer;
+                 transition: background-color 0.12s ease, box-shadow 0.12s ease;
+                 white-space: nowrap;
+             }
+
+                 table.cyber-matrix tbody td:hover {
+                     background: var(--bg-hover);
+                 }
+
+         /* Semantic Value Colors */
+         td.col-k {
+             font-weight: 700;
+             color: var(--accent-cyan);
+         }
+
+         td.col-xm {
+             font-weight: 700;
+             color: var(--accent-cobalt);
+         }
+
+         td.val-neg {
+             color: var(--rose);
+             font-weight: 600;
+         }
+
+         td.val-pos {
+             color: var(--emerald);
+             font-weight: 600;
+         }
+
+         /* Column Beam, Row Scanline & Active Cell Glow */
+         table.cyber-matrix tbody td.active-col-cell {
+             background-image: linear-gradient(var(--col-highlight), var(--col-highlight));
+         }
+
+         table.cyber-matrix tbody tr.active-row td {
+             background-image: linear-gradient(var(--row-highlight), var(--row-highlight));
+             border-top: 1px solid var(--accent-border);
+             border-bottom: 1px solid var(--accent-border);
+         }
+
+         table.cyber-matrix tbody td.active-cell {
+             background: var(--cell-active-bg) !important;
+             outline: 2px solid var(--accent-cyan);
+             outline-offset: -2px;
+             border-radius: 4px;
+             font-weight: 800;
+             box-shadow: inset 0 0 12px rgba(6, 182, 212, 0.25);
+         }
+
+         /* Bottom Telemetry Tiles */
+         .telemetry-tiles {
+             padding: 0.95rem 1.15rem;
+             background: var(--bg-elevated);
+             border-top: 1px solid var(--border-hairline);
+             display: grid;
+             grid-template-columns: repeat(4, minmax(0, 1fr));
+             gap: 0.75rem;
+         }
+
+         @media (max-width: 900px) {
+             .telemetry-tiles {
+                 grid-template-columns: repeat(2, minmax(0, 1fr));
+             }
+         }
+
+         @media (max-width: 480px) {
+             .telemetry-tiles {
+                 grid-template-columns: 1fr;
+             }
+         }
+
+         .t-tile {
+             background: var(--bg-surface);
+             border: 1px solid var(--border-hairline);
+             border-radius: var(--radius-md);
+             padding: 0.72rem 0.85rem;
+             display: flex;
+             flex-direction: column;
+             gap: 0.25rem;
+         }
+
+             .t-tile.primary {
+                 border-color: var(--accent-border);
+                 background: linear-gradient(155deg, var(--accent-soft) 0%, var(--bg-surface) 75%);
+             }
+
+         .t-tile-label {
+             font-family: var(--font-mono);
+             font-size: 0.66rem;
+             font-weight: 700;
+             letter-spacing: 0.05em;
+             color: var(--text-muted);
+             text-transform: uppercase;
+         }
+
+         .t-tile-val {
+             font-family: var(--font-mono);
+             font-size: 1.05rem;
+             font-weight: 800;
+             color: var(--text-primary);
+         }
+
+         .t-tile.primary .t-tile-val {
+             color: var(--accent-cyan);
+         }
+
+         .t-tile-val.converged {
+             color: var(--emerald);
+             font-size: 0.9rem;
+         }
+
+         /* ==========================================================================
+        9. [04] VISUAL GRAPH // MAYVES SECANT TELEMETRY
+        ========================================================================== */
+         .graph-toolbar {
+             display: flex;
+             flex-wrap: wrap;
+             align-items: center;
+             gap: 0.65rem;
+         }
+
+         .graph-legend {
+             display: flex;
+             flex-wrap: wrap;
+             align-items: center;
+             gap: 0.75rem;
+             font-family: var(--font-mono);
+             font-size: 0.71rem;
+             color: var(--text-secondary);
+         }
+
+         .legend-item {
+             display: inline-flex;
+             align-items: center;
+             gap: 0.32rem;
+         }
+
+         .dot {
+             width: 9px;
+             height: 9px;
+             border-radius: 50%;
+             display: inline-block;
+         }
+
+         .canvas-box {
+             position: relative;
+             width: 100%;
+             height: 360px;
+             background: var(--bg-surface);
+             cursor: crosshair;
+             touch-action: none;
+         }
+
+         #secantCanvas {
+             display: block;
+             width: 100%;
+             height: 100%;
+         }
+
+         .canvas-hud {
+             position: absolute;
+             top: 12px;
+             right: 14px;
+             padding: 0.35rem 0.7rem;
+             border-radius: var(--radius-sm);
+             background: color-mix(in srgb, var(--bg-elevated) 90%, transparent);
+             backdrop-filter: blur(8px);
+             border: 1px solid var(--accent-border);
+             font-family: var(--font-mono);
+             font-size: 0.72rem;
+             font-weight: 600;
+             color: var(--text-secondary);
+             pointer-events: none;
+             box-shadow: var(--accent-glow);
+         }
+
+             .canvas-hud strong {
+                 color: var(--accent-cyan);
+             }
+
+         /* Toast Notification */
+         .toast-banner {
+             position: fixed;
+             bottom: 20px;
+             right: 20px;
+             z-index: 60;
+             padding: 0.65rem 1rem;
+             border-radius: var(--radius-md);
+             background: var(--bg-surface);
+             border: 1px solid var(--accent-cyan);
+             color: var(--text-primary);
+             font-family: var(--font-mono);
+             font-size: 0.76rem;
+             font-weight: 600;
+             box-shadow: var(--shadow-panel), var(--accent-glow);
+             opacity: 0;
+             transform: translateY(10px);
+             pointer-events: none;
+             transition: all 0.2s ease;
+         }
+
+             .toast-banner.show {
+                 opacity: 1;
+                 transform: translateY(0);
+             }
+
+         /* ==========================================================================
+        10. SOFTWARE STATUS FOOTER, INSTALL MODAL & PRINT REPORT STYLES
+        ========================================================================== */
+         .software-footer {
+             max-width: 1520px;
+             margin: 0 auto 1.5rem;
+             padding: 0 1.35rem;
+         }
+
+         .footer-bar {
+             padding: 0.65rem 1.1rem;
+             border-radius: var(--radius-lg);
+             background: var(--bg-surface);
+             border: 1px solid var(--border-hairline);
+             display: flex;
+             flex-wrap: wrap;
+             align-items: center;
+             justify-content: space-between;
+             gap: 0.65rem;
+             font-family: var(--font-mono);
+             font-size: 0.7rem;
+             color: var(--text-muted);
+         }
+
+             .footer-bar strong {
+                 color: var(--accent-cyan);
+             }
+
+         .shortcut-list {
+             display: flex;
+             flex-wrap: wrap;
+             gap: 0.85rem;
+         }
+
+         .modal-backdrop {
+             position: fixed;
+             inset: 0;
+             z-index: 80;
+             background: rgba(6, 11, 22, 0.72);
+             backdrop-filter: blur(6px);
+             display: none;
+             align-items: center;
+             justify-content: center;
+             padding: 1rem;
+         }
+
+             .modal-backdrop.open {
+                 display: flex;
+             }
+
+         .modal-card {
+             width: 100%;
+             max-width: 640px;
+             max-height: 90vh;
+             overflow-y: auto;
+             background: var(--bg-surface);
+             border: 1px solid var(--accent-border);
+             border-radius: var(--radius-xl);
+             box-shadow: var(--shadow-panel), var(--accent-glow);
+         }
+
+         .modal-body {
+             padding: 1.15rem;
+             display: flex;
+             flex-direction: column;
+             gap: 0.9rem;
+             font-size: 0.84rem;
+             color: var(--text-secondary);
+         }
+
+         .modal-step {
+             padding: 0.85rem 0.95rem;
+             border-radius: var(--radius-md);
+             background: var(--bg-inset);
+             border: 1px solid var(--border-hairline);
+         }
+
+             .modal-step h3 {
+                 font-family: var(--font-mono);
+                 font-size: 0.76rem;
+                 font-weight: 700;
+                 color: var(--accent-cyan);
+                 margin-bottom: 0.35rem;
+                 text-transform: uppercase;
+             }
+
+         .modal-code {
+             margin-top: 0.45rem;
+             padding: 0.65rem 0.75rem;
+             border-radius: var(--radius-sm);
+             background: #060b16;
+             color: #eaf4ff;
+             border: 1px solid rgba(34, 211, 238, 0.25);
+             font-family: var(--font-mono);
+             font-size: 0.73rem;
+             line-height: 1.45;
+             overflow-x: auto;
+             white-space: pre;
+         }
+
+         @media print {
+             body {
+                 background: #ffffff !important;
+                 color: #0b192c !important;
+             }
+
+             .top-actions,
+             aside.panel-card,
+             .graph-toolbar button,
+             .software-footer,
+             .modal-backdrop,
+             .toast-banner,
+             #copyWorkBtn,
+             #exportCsvBtn {
+                 display: none !important;
+             }
+
+             .workspace {
+                 display: block !important;
+                 padding: 0.5rem !important;
+             }
+
+             .panel-card {
+                 box-shadow: none !important;
+                 border: 1px solid #cbd5e1 !important;
+                 margin-bottom: 1rem !important;
+                 break-inside: avoid;
+             }
+
+             .matrix-wrap {
+                 max-height: none !important;
+                 overflow: visible !important;
+             }
+         }
+    </style>
+</head>
+<body>
+    <!-- ========================================================================
+         TOP TELEMETRY BAR
+         ======================================================================== -->
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="brand-cluster">
+                <div class="brand-emblem" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="9" stroke="#06b6d4" stroke-width="1.6" stroke-dasharray="3 2" />
+                        <path d="M4 17C8 16.5 12 12 20 5" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" />
+                        <circle cx="12" cy="12" r="3" fill="#06b6d4" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title-line">
+                        <h1 class="brand-title">REGULA-FALSI SYSTEM // <span class="accent">MAYVES v1.0</span></h1>
+                        <span class="hud-pill ok" id="sysPill">&bull; SYS_OK</span>
+                        <span class="hud-pill ok" id="bracketPill">BRACKET VERIFIED: OPPOSITE SIGNS</span>
+                        <span class="hud-pill info" id="roundPill">ROUND OFF: 6 DEC</span>
+                    </div>
+                    <div class="brand-sub">NUMERICAL METHODS QUANTUM LAB &bull; STEP-BY-STEP ROUND-OFF ENGINE</div>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <button type="button" class="btn btn-sm" id="themeBtn">
+                    <span id="themeIcon">&#9789;</span>
+                    <span id="themeText">DARK MODE</span>
+                </button>
+                <button type="button" class="btn btn-sm" id="sampleBtn">
+                    &#8635; LOAD SAMPLE EXAMPLE
+                </button>
+                <button type="button" class="btn btn-sm" id="printReportBtn">
+                    &#128438; PRINT / PDF REPORT
+                </button>
+                <button type="button" class="btn btn-sm" id="installAppBtn" style="border-color: var(--accent-cyan); color: var(--accent-cyan);">
+                    &#11015; INSTALL SOFTWARE
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================================
+         MAIN TWO-COLUMN WORKSPACE
+         ======================================================================== -->
+    <main class="workspace">
+        <!-- LEFT PANEL: [01] INPUT PARAMETERS // MAYVES MATRIX SETUP -->
+        <aside class="panel-card" aria-label="Input Parameters">
+            <div class="panel-header">
+                <h2 class="panel-title"><span class="idx">[01]</span>INPUT PARAMETERS // MAYVES MATRIX SETUP</h2>
+            </div>
+            <div class="panel-body">
+                <div class="form-group">
+                    <div class="label-row">
+                        <label class="field-label" for="presetSelect">Equation Preset</label>
+                        <span class="field-tag">PRESET_BANK</span>
+                    </div>
+                    <select id="presetSelect" class="cyber-select">
+                        <option value="0" selected="selected">Worksheet: 2x^3 - 2x - 5 = 0 on [1, 2]</option>
+                        <option value="1">Cubic: x^3 - x - 2 = 0 on [1, 2]</option>
+                        <option value="2">Transcendental: cos(x) - x = 0 on [0, 1]</option>
+                        <option value="3">Exponential: exp(-x) - x = 0 on [0, 1]</option>
+                        <option value="custom">Custom Equation</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-row">
+                        <label class="field-label" for="eqInput">Function or Equation =</label>
+                        <span class="field-tag">SUPPORTS 2X^3 &amp; = 0</span>
+                    </div>
+                    <input type="text"
+                           id="eqInput"
+                           class="cyber-input"
+                           value="2x^3 - 2x - 5 = 0"
+                           placeholder="2x^3 - 2x - 5 = 0"
+                           spellcheck="false"
+                           autocomplete="off" />
+
+                    <div class="token-grid" id="tokenGrid">
+                        <button type="button" class="token-btn" data-tok="sin(">sin(</button>
+                        <button type="button" class="token-btn" data-tok="cos(">cos(</button>
+                        <button type="button" class="token-btn" data-tok="tan(">tan(</button>
+                        <button type="button" class="token-btn" data-tok="exp(">exp(</button>
+                        <button type="button" class="token-btn" data-tok="ln(">ln(</button>
+                        <button type="button" class="token-btn" data-tok="log(">log(</button>
+                        <button type="button" class="token-btn" data-tok="sqrt(">sqrt(</button>
+                        <button type="button" class="token-btn" data-tok="abs(">abs(</button>
+                        <button type="button" class="token-btn" data-tok="^">^</button>
+                        <button type="button" class="token-btn" data-tok="pi">pi</button>
+                    </div>
+                </div>
+
+                <div class="divider-label">INITIAL GUESSES // BRACKET VALIDATION GUARD</div>
+
+                <div class="form-group">
+                    <div class="grid-2">
+                        <div>
+                            <div class="label-row">
+                                <label class="field-label" for="x1Input">Lower Guess (x<sub>1</sub>)</label>
+                            </div>
+                            <div class="input-badge-wrap">
+                                <input type="number" step="any" id="x1Input" class="cyber-input" value="1" />
+                                <span class="input-sub-tag">[ x₁ ]</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="label-row">
+                                <label class="field-label" for="x2Input">Upper Guess (x<sub>2</sub>)</label>
+                            </div>
+                            <div class="input-badge-wrap">
+                                <input type="number" step="any" id="x2Input" class="cyber-input" value="2" />
+                                <span class="input-sub-tag">[ x₂ ]</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 0.75rem;">
+                        <button type="button" class="btn btn-cyber" id="verifyGuessBtn">
+                            [ ENTER INITIAL GUESS ]
+                        </button>
+                    </div>
+
+                    <div class="bracket-guard" id="bracketGuard" aria-live="polite">
+                        <div class="guard-status" id="guardStatus">
+                            &#10003; BRACKET VERIFIED // f(x₁) &middot; f(x₂) &lt; 0 [OPPOSITE SIGNS]
+                        </div>
+                        <div class="guard-readout">
+                            <div class="guard-line">
+                                <span>Normalized f(x)</span>
+                                <strong id="guardNormExpr">2x^3 - 2x - 5</strong>
+                            </div>
+                            <div class="guard-line">
+                                <span id="guardFx1Text">f(1) = -5</span>
+                                <span class="sign-pill neg" id="guardSign1">NEGATIVE (-)</span>
+                            </div>
+                            <div class="guard-line">
+                                <span id="guardFx2Text">f(2) = 7</span>
+                                <span class="sign-pill pos" id="guardSign2">POSITIVE (+)</span>
+                            </div>
+                            <div class="guard-footer">
+                                <span id="guardProdText">f(1) &middot; f(2) = -35 &lt; 0</span>
+                                <span id="guardVerdict">VALID INTERVAL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="grid-2">
+                        <div>
+                            <div class="label-row">
+                                <label class="field-label" for="tolInput">Tolerance (&epsilon;)</label>
+                            </div>
+                            <input type="number" step="any" id="tolInput" class="cyber-input" value="0.0001" />
+                        </div>
+                        <div>
+                            <div class="label-row">
+                                <label class="field-label" for="decSelect">Round Off Decimals</label>
+                            </div>
+                            <select id="decSelect" class="cyber-select">
+                                <option value="2">2 Decimals</option>
+                                <option value="3">3 Decimals</option>
+                                <option value="4">4 Decimals</option>
+                                <option value="5">5 Decimals</option>
+                                <option value="6" selected="selected">6 Decimals</option>
+                                <option value="7">7 Decimals</option>
+                                <option value="8">8 Decimals</option>
+                                <option value="9">9 Decimals</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-row">
+                        <label class="field-label" for="roundModeSelect">Calculation Rounding Mode</label>
+                        <span class="field-tag">WORKSHEET_SYNC</span>
+                    </div>
+                    <select id="roundModeSelect" class="cyber-select">
+                        <option value="step" selected="selected">Step-by-Step Round-Off (Worksheet Match)</option>
+                        <option value="full">Full Precision (Round Display Only)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-row">
+                        <label class="field-label" for="eaSelect">Error Column (E<sub>a</sub>) Definition</label>
+                    </div>
+                    <select id="eaSelect" class="cyber-select">
+                        <option value="fxm_diff" selected="selected">|f(x_m) - f(x_m,prev)| (Worksheet Standard)</option>
+                        <option value="xm_diff">|x_m - x_m,prev| (Root Step Difference)</option>
+                        <option value="rel_pct">|(x_m - x_m,prev)/x_m| &times; 100% (Relative %)</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn btn-cyber" id="computeBtn">
+                    [ COMPUTE REGULA-FALSI ]
+                </button>
+            </div>
+        </aside>
+
+        <!-- RIGHT TELEMETRY STAGE -->
+        <div class="right-column">
+            <!-- [02] FORMULA & VALUE INSPECTOR // CLICK-VALUE TELEMETRY -->
+            <section class="panel-card" aria-label="Formula and Value Inspector">
+                <div class="panel-header">
+                    <h2 class="panel-title"><span class="idx">[02]</span>FORMULA &amp; VALUE INSPECTOR // CLICK-VALUE TELEMETRY</h2>
+                    <button type="button" class="btn btn-sm" id="copyWorkBtn">COPY WORK</button>
+                </div>
+                <div class="panel-body">
+                    <div class="inspector-grid">
+                        <div class="inspector-box">
+                            <div class="inspector-box-top">
+                                <span>01 // FORMULA</span>
+                                <span class="tag" id="inspFormulaTag">SECANT_ROOT_XM</span>
+                            </div>
+                            <div class="inspector-math" id="inspFormulaBox">
+                                <i>x</i><sub>m</sub> = <i>x</i><sub>2</sub> &minus; <i>f</i>(<i>x</i><sub>2</sub>)
+                                <span>[</span>
+                                <span class="frac-inline">
+                                    <span class="num"><i>x</i><sub>2</sub> &minus; <i>x</i><sub>1</sub></span>
+                                    <span class="den"><i>f</i>(<i>x</i><sub>2</sub>) &minus; <i>f</i>(<i>x</i><sub>1</sub>)</span>
+                                </span>
+                                <span>]</span>
+                            </div>
+                        </div>
+
+                        <div class="inspector-box">
+                            <div class="inspector-box-top">
+                                <span>02 // VALUES</span>
+                                <span class="tag">SUBSTITUTED_VALUES</span>
+                            </div>
+                            <div class="inspector-sub-val" id="inspValuesBox">
+                                x<sub>m</sub> = 2 - 7 [(2 - 1) / (7 - (-5))] = <span class="highlight-chip">1.416667</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="derivation-strip">
+                        <span id="inspDerivationText">
+                            DERIVATION // Derived from secant line y - f(x2) = [(f(x2)-f(x1))/(x2-x1)](x - x2) evaluated at y = 0 (Round Off 6 Decimals).
+                        </span>
+                        <strong id="inspCellTag">ROW_0_XM</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- [03] STEP-BY-STEP ITERATION MATRIX // 9-COLUMN TELEMETRY -->
+            <section class="panel-card" aria-label="Step-by-Step Iteration Matrix">
+                <div class="panel-header">
+                    <h2 class="panel-title"><span class="idx">[03]</span>STEP-BY-STEP ITERATION MATRIX // 9-COLUMN TELEMETRY</h2>
+                    <button type="button" class="btn btn-sm" id="exportCsvBtn">&darr; EXPORT MATRIX_CSV</button>
+                </div>
+
+                <div class="matrix-subbar">
+                    <span>ALL 9 COLUMNS ARE CLICKABLE &mdash; CLICK ANY CELL OR COLUMN HEADER TO VIEW ITS FORMULA, DERIVATION &amp; SUBSTITUTION</span>
+                    <span id="iterCountBadge" style="color: var(--accent-cyan);">9 ITERATIONS</span>
+                </div>
+
+                <div class="matrix-wrap">
+                    <table class="cyber-matrix" id="matrixTable">
+                        <thead>
+                            <tr>
+                                <th data-col="k">[ k ]</th>
+                                <th data-col="x1">[ x<sub>1</sub> ]</th>
+                                <th data-col="x2">[ x<sub>2</sub> ]</th>
+                                <th data-col="xm" class="active-col-header">[ x<sub>m</sub> ]</th>
+                                <th data-col="fx1">[ f(x<sub>1</sub>) ]</th>
+                                <th data-col="fx2">[ f(x<sub>2</sub>) ]</th>
+                                <th data-col="fxm">[ f(x<sub>m</sub>) ]</th>
+                                <th data-col="absFxm">[ |f(x<sub>m</sub>)| ]</th>
+                                <th data-col="ea">[ E<sub>a</sub> ]</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrixBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="telemetry-tiles">
+                    <div class="t-tile primary">
+                        <span class="t-tile-label">FINAL ROOT (X<sub>M</sub>)</span>
+                        <span class="t-tile-val" id="tileRoot">1.600597</span>
+                    </div>
+                    <div class="t-tile">
+                        <span class="t-tile-label">RESIDUAL |F(X<sub>M</sub>)|</span>
+                        <span class="t-tile-val" id="tileResidual">0.000021</span>
+                    </div>
+                    <div class="t-tile">
+                        <span class="t-tile-label">FINAL ERROR (E<sub>A</sub>)</span>
+                        <span class="t-tile-val" id="tileError">0.000093</span>
+                    </div>
+                    <div class="t-tile">
+                        <span class="t-tile-label">STATUS / STEPS</span>
+                        <span class="t-tile-val converged" id="tileStatus">CONVERGED (9 STEPS)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- [04] VISUAL GRAPH // MAYVES SECANT TELEMETRY -->
+            <section class="panel-card" aria-label="Visual Graph Mayves Secant Telemetry">
+                <div class="panel-header">
+                    <h2 class="panel-title"><span class="idx">[04]</span>VISUAL GRAPH // MAYVES SECANT TELEMETRY</h2>
+
+                    <div class="graph-toolbar">
+                        <div class="graph-legend">
+                            <span class="legend-item"><span class="dot" style="background:#2563eb;"></span>f(x)</span>
+                            <span class="legend-item"><span class="dot" style="background:#f59e0b;"></span>Secant Chord</span>
+                            <span class="legend-item"><span class="dot" style="background:#ef4444;"></span>Nodes / Root (x<sub>m</sub>, 0)</span>
+                        </div>
+                        <button type="button" class="btn btn-sm" id="prevKBtn">&lsaquo; k</button>
+                        <button type="button" class="btn btn-sm" id="nextKBtn">k &rsaquo;</button>
+                        <button type="button" class="btn btn-sm" id="zoomInBtn">ZOOM +</button>
+                        <button type="button" class="btn btn-sm" id="zoomOutBtn">ZOOM &minus;</button>
+                        <button type="button" class="btn btn-sm" id="fitViewBtn">FIT VIEW</button>
+                        <button type="button" class="btn btn-sm" id="savePngBtn">SAVE PNG</button>
+                    </div>
+                </div>
+
+                <div class="canvas-box" id="canvasBox">
+                    <canvas id="secantCanvas"></canvas>
+                    <div class="canvas-hud" id="canvasHud">
+                        k = <strong id="hudK">0</strong> &nbsp;|&nbsp; x: <strong id="hudX">0.0000</strong> &nbsp;|&nbsp; y: <strong id="hudY">0.0000</strong>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="software-footer">
+        <section class="panel-card" style="margin-bottom: 0.9rem;" aria-label="About Regula Falsi Calculator">
+            <div class="panel-header">
+                <h2 class="panel-title"><span class="idx">INFO</span>REGULA FALSI CALCULATOR &amp; FALSE POSITION METHOD OVERVIEW</h2>
+            </div>
+            <div class="panel-body" style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55;">
+                <p style="margin-bottom: 0.45rem;">
+                    <strong>MAYVES v1.0</strong> is a free online <strong>Regula Falsi Calculator</strong> (also known as the
+                    <strong>False Position Method Calculator</strong>) built for Numerical Methods students, engineers, and educators.
+                    Given a continuous function <span class="mono">f(x)</span> and two initial guesses <span class="mono">[x₁, x₂]</span>
+                    with opposite signs (<span class="mono">f(x₁) &middot; f(x₂) &lt; 0</span>), it computes successive root estimates using:
+                    <span class="mono" style="color: var(--accent-cyan);">xₘ = x₂ &minus; f(x₂)[(x₂ &minus; x₁) / (f(x₂) &minus; f(x₁))]</span>.
+                </p>
+                <p>
+                    Features include live bracket sign verification, customizable step-by-step round-off (<span class="mono">2–9 decimals</span>),
+                    clickable cell-by-cell formula substitutions, CSV/PDF report export, and an interactive secant chord graph.
+                </p>
+            </div>
+        </section>
+
+        <div class="footer-bar">
+            <span><strong>MAYVES v1.0.0</strong> // STANDALONE NUMERICAL SOFTWARE RELEASE</span>
+            <div class="shortcut-list">
+                <span><strong>[CTRL + ENTER]</strong> COMPUTE</span>
+                <span><strong>[&larr; / &rarr;]</strong> STEP ITERATION k</span>
+                <span><strong>[CTRL + P]</strong> EXPORT PDF REPORT</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SOFTWARE INSTALL & WINDOWS .EXE PACKAGING MODAL -->
+    <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+        <div class="modal-card">
+            <div class="panel-header">
+                <h2 class="panel-title" id="installModalTitle"><span class="idx">APP</span>INSTALL MAYVES v1.0 AS DESKTOP SOFTWARE</h2>
+                <button type="button" class="btn btn-sm" id="closeInstallModalBtn">CLOSE &times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-step">
+                    <h3>Option 1: Instant Windows Desktop App (10 Seconds &mdash; No Extra Tools)</h3>
+                    <p>
+                        In <strong>Microsoft Edge</strong> or <strong>Google Chrome</strong>, click the top-right browser menu
+                        (<strong>&ctdot;</strong> or <strong>&#8942;</strong>) &rarr; <strong>Apps</strong> &rarr;
+                        <strong>Install this site as an app</strong>, then name it <strong>MAYVES v1.0</strong>.
+                        Windows will create a standalone window, Start Menu entry, and Desktop icon automatically.
+                    </p>
+                </div>
+
+                <div class="modal-step">
+                    <h3>Option 2: Build a Distributable Windows <code>.exe</code> Installer (Electron)</h3>
+                    <p>
+                        To package <code>index.html</code> into a standalone <code>MAYVES-v1.0.exe</code> file for USB or submission,
+                        create <code>package.json</code> and <code>main.js</code> in the same folder and run <code>npm install &amp;&amp; npm run build</code>:
+                    </p>
+                    <div class="modal-code" id="exeSnippetBox">
+                        {
+                        "name": "mayves-regula-falsi",
+                        "version": "1.0.0",
+                        "main": "main.js",
+                        "scripts": { "start": "electron .", "build": "electron-builder --win portable" },
+                        "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.1.8" }
+                        }
+
+                        // main.js
+                        const { app, BrowserWindow } = require("electron");
+                        app.whenReady().then(() => {
+                        const win = new BrowserWindow({ width: 1440, height: 900, autoHideMenuBar: true, title: "MAYVES v1.0" });
+                        win.loadFile("index.html");
+                        });
+                    </div>
+                    <div style="margin-top: 0.6rem; display: flex; justify-content: flex-end;">
+                        <button type="button" class="btn btn-sm" id="copyExeSnippetBtn">COPY ELECTRON CONFIG</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-banner" id="toastBanner" role="status"></div>
+
+    <!-- ========================================================================
+         MAYVES v1.0 NUMERICAL ENGINE, INSPECTOR & INTERACTIVE SECANT PLOTTER
+         ======================================================================== -->
+    <script>
+        (function () {
+            "use strict";
+
+            /* ----------------------------------------------------------------------
+               1. PRESET BANK & APPLICATION STATE
+               ---------------------------------------------------------------------- */
+            const PRESETS = [
+                { eq: "2x^3 - 2x - 5 = 0", x1: "1", x2: "2", tol: "0.0001", dec: "6" },
+                { eq: "x^3 - x - 2 = 0", x1: "1", x2: "2", tol: "0.0001", dec: "6" },
+                { eq: "cos(x) - x = 0", x1: "0", x2: "1", tol: "0.0001", dec: "6" },
+                { eq: "exp(-x) - x = 0", x1: "0", x2: "1", tol: "0.0001", dec: "6" }
+            ];
+
+            let sampleCycle = 0;
+
+            const state = {
+                normalizedExpr: "2x^3 - 2x - 5",
+                compiledRpn: null,
+                steps: [],
+                selectedRow: 0,
+                selectedCol: "xm",
+                decimals: 6,
+                roundMode: "step",
+                eaMode: "fxm_diff",
+                view: { xMin: 0.75, xMax: 2.25, yMin: -8.68, yMax: 16.31 },
+                defaultView: { xMin: 0.75, xMax: 2.25, yMin: -8.68, yMax: 16.31 },
+                pointer: { inside: false, px: 0, py: 0 },
+                dragging: false,
+                dragStart: { px: 0, py: 0, xMin: 0, xMax: 0, yMin: 0, yMax: 0 }
+            };
+
+            /* ----------------------------------------------------------------------
+               2. DOM ELEMENT REFERENCES
+               ---------------------------------------------------------------------- */
+            const el = {
+                sysPill: document.getElementById("sysPill"),
+                bracketPill: document.getElementById("bracketPill"),
+                roundPill: document.getElementById("roundPill"),
+                themeBtn: document.getElementById("themeBtn"),
+                themeIcon: document.getElementById("themeIcon"),
+                themeText: document.getElementById("themeText"),
+                sampleBtn: document.getElementById("sampleBtn"),
+                printReportBtn: document.getElementById("printReportBtn"),
+                installAppBtn: document.getElementById("installAppBtn"),
+                installModal: document.getElementById("installModal"),
+                closeInstallModalBtn: document.getElementById("closeInstallModalBtn"),
+                copyExeSnippetBtn: document.getElementById("copyExeSnippetBtn"),
+                exeSnippetBox: document.getElementById("exeSnippetBox"),
+
+                presetSelect: document.getElementById("presetSelect"),
+                eqInput: document.getElementById("eqInput"),
+                tokenGrid: document.getElementById("tokenGrid"),
+                x1Input: document.getElementById("x1Input"),
+                x2Input: document.getElementById("x2Input"),
+                verifyGuessBtn: document.getElementById("verifyGuessBtn"),
+                bracketGuard: document.getElementById("bracketGuard"),
+                guardStatus: document.getElementById("guardStatus"),
+                guardNormExpr: document.getElementById("guardNormExpr"),
+                guardFx1Text: document.getElementById("guardFx1Text"),
+                guardSign1: document.getElementById("guardSign1"),
+                guardFx2Text: document.getElementById("guardFx2Text"),
+                guardSign2: document.getElementById("guardSign2"),
+                guardProdText: document.getElementById("guardProdText"),
+                guardVerdict: document.getElementById("guardVerdict"),
+
+                tolInput: document.getElementById("tolInput"),
+                decSelect: document.getElementById("decSelect"),
+                roundModeSelect: document.getElementById("roundModeSelect"),
+                eaSelect: document.getElementById("eaSelect"),
+                computeBtn: document.getElementById("computeBtn"),
+
+                copyWorkBtn: document.getElementById("copyWorkBtn"),
+                inspFormulaTag: document.getElementById("inspFormulaTag"),
+                inspFormulaBox: document.getElementById("inspFormulaBox"),
+                inspValuesBox: document.getElementById("inspValuesBox"),
+                inspDerivationText: document.getElementById("inspDerivationText"),
+                inspCellTag: document.getElementById("inspCellTag"),
+
+                exportCsvBtn: document.getElementById("exportCsvBtn"),
+                iterCountBadge: document.getElementById("iterCountBadge"),
+                matrixTable: document.getElementById("matrixTable"),
+                matrixBody: document.getElementById("matrixBody"),
+
+                tileRoot: document.getElementById("tileRoot"),
+                tileResidual: document.getElementById("tileResidual"),
+                tileError: document.getElementById("tileError"),
+                tileStatus: document.getElementById("tileStatus"),
+
+                prevKBtn: document.getElementById("prevKBtn"),
+                nextKBtn: document.getElementById("nextKBtn"),
+                zoomInBtn: document.getElementById("zoomInBtn"),
+                zoomOutBtn: document.getElementById("zoomOutBtn"),
+                fitViewBtn: document.getElementById("fitViewBtn"),
+                savePngBtn: document.getElementById("savePngBtn"),
+                canvasBox: document.getElementById("canvasBox"),
+                secantCanvas: document.getElementById("secantCanvas"),
+                hudK: document.getElementById("hudK"),
+                hudX: document.getElementById("hudX"),
+                hudY: document.getElementById("hudY"),
+                toastBanner: document.getElementById("toastBanner")
+            };
+
+            const ctx = el.secantCanvas.getContext("2d");
+
+            /* ----------------------------------------------------------------------
+               3. TOAST & CLIPBOARD HELPERS (NO alert()/confirm())
+               ---------------------------------------------------------------------- */
+            let toastTimer = null;
+            function showToast(msg) {
+                el.toastBanner.textContent = msg;
+                el.toastBanner.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    el.toastBanner.classList.remove("show");
+                }, 2200);
+            }
+
+            function copyToClipboard(text, message) {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand("copy");
+                    showToast(message || "Copied to clipboard.");
+                } catch (_) {
+                    showToast("Clipboard copy blocked by browser.");
+                }
+                document.body.removeChild(ta);
+            }
+
+            /* ----------------------------------------------------------------------
+               4. ROUNDING & FORMATTING HELPERS (WORKSHEET STEP-BY-STEP ROUND-OFF)
+               ---------------------------------------------------------------------- */
+            function roundToDec(val, dec) {
+                if (!Number.isFinite(val)) return val;
+                if (Math.abs(val) < 1e-14) return 0;
+                const factor = Math.pow(10, dec);
+                const rounded = Math.round((val + Number.EPSILON * Math.sign(val)) * factor) / factor;
+                return Object.is(rounded, -0) ? 0 : rounded;
+            }
+
+            function formatNum(val, dec = state.decimals) {
+                if (val === null || val === undefined || Number.isNaN(val)) return "—";
+                if (Math.abs(val) < 1e-13) return "0";
+                if (Math.abs(val - Math.round(val)) < 1e-11) {
+                    return String(Math.round(val));
+                }
+                const fixed = val.toFixed(dec);
+                return fixed === "-0." + "0".repeat(dec) ? "0" : fixed;
+            }
+
+            function signedParen(val, dec = state.decimals) {
+                const str = formatNum(val, dec);
+                return val < 0 ? "(" + str + ")" : str;
+            }
+
+            /* ----------------------------------------------------------------------
+               5. SAFE MATHEMATICAL PARSER & RPN EVALUATOR (SUPPORTS IMPLICIT MULT & =)
+               ---------------------------------------------------------------------- */
+            const FUNCS = {
+                sin: (v) => Math.sin(v),
+                cos: (v) => Math.cos(v),
+                tan: (v) => Math.tan(v),
+                asin: (v) => Math.asin(v),
+                acos: (v) => Math.acos(v),
+                atan: (v) => Math.atan(v),
+                exp: (v) => Math.exp(v),
+                ln: (v) => Math.log(v),
+                log: (v) => Math.log10(v),
+                sqrt: (v) => Math.sqrt(v),
+                abs: (v) => Math.abs(v)
+            };
+
+            const CONSTS = { pi: Math.PI, e: Math.E };
+
+            const OPS = {
+                "+": { prec: 2, assoc: "L", args: 2 },
+                "-": { prec: 2, assoc: "L", args: 2 },
+                "*": { prec: 3, assoc: "L", args: 2 },
+                "/": { prec: 3, assoc: "L", args: 2 },
+                "u-": { prec: 3.5, assoc: "R", args: 1 },
+                "u+": { prec: 3.5, assoc: "R", args: 1 },
+                "^": { prec: 4, assoc: "R", args: 2 }
+            };
+
+            function normalizeEquation(raw) {
+                const trimmed = raw.trim();
+                if (!trimmed) throw new Error("Please enter a function or equation.");
+                const parts = trimmed.split("=");
+                if (parts.length > 2) {
+                    throw new Error("Only one '=' sign is allowed in an equation.");
+                }
+                if (parts.length === 2) {
+                    const lhs = parts[0].trim();
+                    const rhs = parts[1].trim();
+                    if (!lhs) throw new Error("Missing left-hand side before '='.");
+                    if (!rhs || rhs === "0") return lhs;
+                    return "(" + lhs + ") - (" + rhs + ")";
+                }
+                return trimmed;
+            }
+
+            function compileExpression(exprStr) {
+                const rawTokens = [];
+                let i = 0;
+
+                while (i < exprStr.length) {
+                    const ch = exprStr[i];
+                    if (/\s/.test(ch)) {
+                        i++;
+                        continue;
+                    }
+
+                    if (/[0-9.]/.test(ch)) {
+                        let numStr = "";
+                        while (i < exprStr.length && /[0-9.]/.test(exprStr[i])) {
+                            numStr += exprStr[i++];
+                        }
+                        const num = Number(numStr);
+                        if (!Number.isFinite(num)) throw new Error("Invalid number '" + numStr + "'.");
+                        rawTokens.push({ type: "NUM", value: num });
+                        continue;
+                    }
+
+                    if (/[a-zA-Z_]/.test(ch)) {
+                        let id = "";
+                        while (i < exprStr.length && /[a-zA-Z0-9_]/.test(exprStr[i])) {
+                            id += exprStr[i++];
+                        }
+                        const low = id.toLowerCase();
+                        if (low === "x") {
+                            rawTokens.push({ type: "VAR", value: "x" });
+                        } else if (Object.prototype.hasOwnProperty.call(CONSTS, low)) {
+                            rawTokens.push({ type: "NUM", value: CONSTS[low] });
+                        } else if (Object.prototype.hasOwnProperty.call(FUNCS, low)) {
+                            rawTokens.push({ type: "FUNC", value: low });
+                        } else {
+                            throw new Error("Unknown identifier '" + id + "'.");
+                        }
+                        continue;
+                    }
+
+                    if (ch === "(") {
+                        rawTokens.push({ type: "LPAREN", value: "(" });
+                        i++;
+                        continue;
+                    }
+                    if (ch === ")") {
+                        rawTokens.push({ type: "RPAREN", value: ")" });
+                        i++;
+                        continue;
+                    }
+                    if (Object.prototype.hasOwnProperty.call(OPS, ch)) {
+                        rawTokens.push({ type: "OP", value: ch });
+                        i++;
+                        continue;
+                    }
+                    throw new Error("Unexpected character '" + ch + "'.");
+                }
+
+                // Insert explicit '*' for implicit multiplication (e.g., 2x^3 -> 2*x^3)
+                const tokens = [];
+                for (let k = 0; k < rawTokens.length; k++) {
+                    const cur = rawTokens[k];
+                    tokens.push(cur);
+                    if (k < rawTokens.length - 1) {
+                        const nxt = rawTokens[k + 1];
+                        const endsVal = cur.type === "NUM" || cur.type === "VAR" || cur.type === "RPAREN";
+                        const startsVal = nxt.type === "NUM" || nxt.type === "VAR" || nxt.type === "FUNC" || nxt.type === "LPAREN";
+                        if (endsVal && startsVal) {
+                            tokens.push({ type: "OP", value: "*" });
+                        }
+                    }
+                }
+
+                const rpn = [];
+                const stack = [];
+                for (let k = 0; k < tokens.length; k++) {
+                    const tok = tokens[k];
+                    const prev = k > 0 ? tokens[k - 1] : null;
+
+                    if (tok.type === "NUM" || tok.type === "VAR") {
+                        rpn.push(tok);
+                    } else if (tok.type === "FUNC") {
+                        stack.push(tok);
+                    } else if (tok.type === "OP") {
+                        const isUnary = prev === null || prev.type === "LPAREN" || prev.type === "OP";
+                        let op = tok.value;
+                        if (isUnary) {
+                            if (op === "-") op = "u-";
+                            else if (op === "+") op = "u+";
+                            else throw new Error("Misplaced operator '" + op + "'.");
+                        }
+                        const o1 = OPS[op];
+                        while (stack.length > 0) {
+                            const top = stack[stack.length - 1];
+                            if (top.type === "FUNC") {
+                                rpn.push(stack.pop());
+                            } else if (top.type === "OP") {
+                                const o2 = OPS[top.value];
+                                if ((o1.assoc === "L" && o1.prec <= o2.prec) || (o1.assoc === "R" && o1.prec < o2.prec)) {
+                                    rpn.push(stack.pop());
+                                } else {
+                                    break;
+                                }
+                            } else {
+                                break;
+                            }
+                        }
+                        stack.push({ type: "OP", value: op });
+                    } else if (tok.type === "LPAREN") {
+                        stack.push(tok);
+                    } else if (tok.type === "RPAREN") {
+                        let found = false;
+                        while (stack.length > 0) {
+                            const top = stack.pop();
+                            if (top.type === "LPAREN") {
+                                found = true;
+                                break;
+                            }
+                            rpn.push(top);
+                        }
+                        if (!found) throw new Error("Unmatched closing parenthesis ')'.");
+                        if (stack.length > 0 && stack[stack.length - 1].type === "FUNC") {
+                            rpn.push(stack.pop());
+                        }
+                    }
+                }
+
+                while (stack.length > 0) {
+                    const top = stack.pop();
+                    if (top.type === "LPAREN") throw new Error("Unmatched opening parenthesis '('.");
+                    rpn.push(top);
+                }
+
+                if (rpn.length === 0) throw new Error("Empty expression.");
+                return rpn;
+            }
+
+            function evalRpn(rpn, x) {
+                const s = [];
+                for (let i = 0; i < rpn.length; i++) {
+                    const n = rpn[i];
+                    if (n.type === "NUM") s.push(n.value);
+                    else if (n.type === "VAR") s.push(x);
+                    else if (n.type === "FUNC") s.push(FUNCS[n.value](s.pop()));
+                    else if (n.type === "OP") {
+                        if (n.value === "u-") s.push(-s.pop());
+                        else if (n.value === "u+") s.push(+s.pop());
+                        else {
+                            const b = s.pop();
+                            const a = s.pop();
+                            if (n.value === "+") s.push(a + b);
+                            else if (n.value === "-") s.push(a - b);
+                            else if (n.value === "*") s.push(a * b);
+                            else if (n.value === "/") s.push(a / b);
+                            else if (n.value === "^") s.push(Math.pow(a, b));
+                        }
+                    }
+                }
+                return s[0];
+            }
+
+            /* ----------------------------------------------------------------------
+               6. BRACKET VALIDATION & REGULA-FALSI SOLVER ENGINE
+               ---------------------------------------------------------------------- */
+            function validateBracket() {
+                try {
+                    const norm = normalizeEquation(el.eqInput.value);
+                    const rpn = compileExpression(norm);
+                    const x1Raw = Number(el.x1Input.value);
+                    const x2Raw = Number(el.x2Input.value);
+
+                    if (!Number.isFinite(x1Raw) || !Number.isFinite(x2Raw)) {
+                        throw new Error("Enter valid numbers for x₁ and x₂.");
+                    }
+
+                    const dec = state.decimals;
+                    const isStep = state.roundMode === "step";
+                    const x1 = isStep ? roundToDec(x1Raw, dec) : x1Raw;
+                    const x2 = isStep ? roundToDec(x2Raw, dec) : x2Raw;
+                    const fx1Raw = evalRpn(rpn, x1);
+                    const fx2Raw = evalRpn(rpn, x2);
+
+                    if (!Number.isFinite(fx1Raw) || !Number.isFinite(fx2Raw)) {
+                        throw new Error("f(x) is undefined at one of the initial guesses.");
+                    }
+
+                    const fx1 = isStep ? roundToDec(fx1Raw, dec) : fx1Raw;
+                    const fx2 = isStep ? roundToDec(fx2Raw, dec) : fx2Raw;
+                    const prod = isStep ? roundToDec(fx1 * fx2, dec) : fx1 * fx2;
+
+                    state.normalizedExpr = norm;
+                    state.compiledRpn = rpn;
+
+                    el.guardNormExpr.textContent = norm;
+                    el.guardFx1Text.textContent = "f(" + formatNum(x1, dec) + ") = " + formatNum(fx1, dec);
+                    el.guardFx2Text.textContent = "f(" + formatNum(x2, dec) + ") = " + formatNum(fx2, dec);
+
+                    el.guardSign1.textContent = fx1 < 0 ? "NEGATIVE (-)" : fx1 > 0 ? "POSITIVE (+)" : "ZERO (0)";
+                    el.guardSign1.className = "sign-pill " + (fx1 < 0 ? "neg" : "pos");
+
+                    el.guardSign2.textContent = fx2 < 0 ? "NEGATIVE (-)" : fx2 > 0 ? "POSITIVE (+)" : "ZERO (0)";
+                    el.guardSign2.className = "sign-pill " + (fx2 < 0 ? "neg" : "pos");
+
+                    if (x1 >= x2) {
+                        el.bracketGuard.classList.add("invalid");
+                        el.guardStatus.textContent = "✕ INVALID INTERVAL // REQUIRES x₁ < x₂";
+                        el.guardProdText.textContent = "x₁ (" + formatNum(x1, dec) + ") ≥ x₂ (" + formatNum(x2, dec) + ")";
+                        el.guardVerdict.textContent = "INVALID BOUNDS";
+                        el.bracketPill.className = "hud-pill warn";
+                        el.bracketPill.textContent = "INVALID INTERVAL";
+                        return null;
+                    }
+
+                    if (fx1 * fx2 > 0) {
+                        el.bracketGuard.classList.add("invalid");
+                        el.guardStatus.textContent = "✕ BRACKET FAILED // f(x₁) · f(x₂) > 0 [SAME SIGN]";
+                        el.guardProdText.textContent = "f(" + formatNum(x1, dec) + ") · f(" + formatNum(x2, dec) + ") = " + formatNum(prod, dec) + " > 0";
+                        el.guardVerdict.textContent = "NO SIGN CHANGE";
+                        el.bracketPill.className = "hud-pill warn";
+                        el.bracketPill.textContent = "BRACKET FAILED: SAME SIGN";
+                        return null;
+                    }
+
+                    el.bracketGuard.classList.remove("invalid");
+                    el.guardStatus.innerHTML = "&#10003; BRACKET VERIFIED // f(x₁) &middot; f(x₂) &lt; 0 [OPPOSITE SIGNS]";
+                    el.guardProdText.textContent =
+                        "f(" + formatNum(x1, dec) + ") · f(" + formatNum(x2, dec) + ") = " + formatNum(prod, dec) + " < 0";
+                    el.guardVerdict.textContent = "VALID INTERVAL";
+                    el.bracketPill.className = "hud-pill ok";
+                    el.bracketPill.textContent = "BRACKET VERIFIED: OPPOSITE SIGNS";
+                    el.sysPill.className = "hud-pill ok";
+                    el.sysPill.innerHTML = "&bull; SYS_OK";
+
+                    return { rpn, x1, x2, fx1, fx2 };
+                } catch (err) {
+                    el.bracketGuard.classList.add("invalid");
+                    el.guardStatus.textContent = "✕ PARSER / DOMAIN ERROR";
+                    el.guardNormExpr.textContent = "—";
+                    el.guardFx1Text.textContent = err.message;
+                    el.guardFx2Text.textContent = "";
+                    el.guardProdText.textContent = "Check syntax & bounds";
+                    el.guardVerdict.textContent = "ERROR";
+                    el.bracketPill.className = "hud-pill warn";
+                    el.bracketPill.textContent = "INPUT ERROR";
+                    el.sysPill.className = "hud-pill warn";
+                    el.sysPill.innerHTML = "&bull; SYS_ERR";
+                    return null;
+                }
+            }
+
+            function computeRegulaFalsi(silent = false) {
+                state.decimals = Number(el.decSelect.value);
+                state.roundMode = el.roundModeSelect.value;
+                state.eaMode = el.eaSelect.value;
+                el.roundPill.textContent = "ROUND OFF: " + state.decimals + " DEC";
+
+                const valid = validateBracket();
+                if (!valid) {
+                    if (!silent) showToast("Cannot compute: verify equation and opposite-sign bracket first.");
+                    return;
+                }
+
+                const tol = Number(el.tolInput.value);
+                if (!Number.isFinite(tol) || tol <= 0) {
+                    if (!silent) showToast("Tolerance ε must be greater than 0.");
+                    return;
+                }
+
+                const dec = state.decimals;
+                const isStep = state.roundMode === "step";
+                const { rpn } = valid;
+
+                let x1 = valid.x1;
+                let x2 = valid.x2;
+                let fx1 = valid.fx1;
+                let fx2 = valid.fx2;
+
+                const steps = [];
+                let xmPrev = null;
+                let fxmPrev = null;
+                let converged = false;
+                const maxSteps = 200;
+
+                for (let k = 0; k < maxSteps; k++) {
+                    const denom = fx2 - fx1;
+                    if (Math.abs(denom) < 1e-15) break;
+
+                    const xmRaw = x2 - fx2 * ((x2 - x1) / denom);
+                    const xm = isStep ? roundToDec(xmRaw, dec) : xmRaw;
+
+                    const fxmRaw = evalRpn(rpn, xm);
+                    const fxm = isStep ? roundToDec(fxmRaw, dec) : fxmRaw;
+                    const absFxm = isStep ? roundToDec(Math.abs(fxm), dec) : Math.abs(fxm);
+
+                    let ea = null;
+                    if (xmPrev !== null && fxmPrev !== null) {
+                        if (state.eaMode === "fxm_diff") {
+                            ea = isStep ? roundToDec(Math.abs(fxm - fxmPrev), dec) : Math.abs(fxm - fxmPrev);
+                        } else if (state.eaMode === "xm_diff") {
+                            ea = isStep ? roundToDec(Math.abs(xm - xmPrev), dec) : Math.abs(xm - xmPrev);
+                        } else {
+                            const rel = Math.abs(xm) > 1e-15 ? Math.abs((xm - xmPrev) / xm) * 100 : 0;
+                            ea = isStep ? roundToDec(rel, dec) : rel;
+                        }
+                    }
+
+                    steps.push({ k, x1, x2, xm, fx1, fx2, fxm, absFxm, ea });
+
+                    if (Math.abs(fxm) === 0 || (ea !== null && ea < tol)) {
+                        converged = true;
+                        break;
+                    }
+
+                    // Update bracket for next iteration
+                    if (fx1 * fxm < 0) {
+                        if (isStep && x2 === xm) break;
+                        x2 = xm;
+                        fx2 = fxm;
+                    } else {
+                        if (isStep && x1 === xm) break;
+                        x1 = xm;
+                        fx1 = fxm;
+                    }
+
+                    xmPrev = xm;
+                    fxmPrev = fxm;
+                }
+
+                state.steps = steps;
+                state.selectedRow = 0;
+                state.selectedCol = "xm";
+
+                renderMatrix();
+                updateTelemetryTiles(converged);
+                updateInspector();
+                fitGraphViewport();
+                renderGraph();
+            }
+
+            /* ----------------------------------------------------------------------
+               7. RENDER 9-COLUMN MATRIX & TELEMETRY TILES
+               ---------------------------------------------------------------------- */
+            const COLUMNS = ["k", "x1", "x2", "xm", "fx1", "fx2", "fxm", "absFxm", "ea"];
+
+            function renderMatrix() {
+                const dec = state.decimals;
+                el.matrixBody.innerHTML = "";
+                el.iterCountBadge.textContent = state.steps.length + " ITERATIONS";
+
+                // Highlight active column header
+                const ths = el.matrixTable.querySelectorAll("thead th");
+                ths.forEach((th) => {
+                    th.classList.toggle("active-col-header", th.dataset.col === state.selectedCol);
+                });
+
+                state.steps.forEach((row, rIdx) => {
+                    const tr = document.createElement("tr");
+                    if (rIdx === state.selectedRow) tr.classList.add("active-row");
+
+                    COLUMNS.forEach((colKey) => {
+                        const td = document.createElement("td");
+                        td.dataset.row = String(rIdx);
+                        td.dataset.col = colKey;
+
+                        if (colKey === state.selectedCol) td.classList.add("active-col-cell");
+                        if (rIdx === state.selectedRow && colKey === state.selectedCol) {
+                            td.classList.add("active-cell");
+                        }
+
+                        if (colKey === "k") {
+                            td.classList.add("col-k");
+                            td.textContent = String(row.k);
+                        } else if (colKey === "xm") {
+                            td.classList.add("col-xm");
+                            td.textContent = formatNum(row.xm, dec);
+                        } else if (colKey === "fx1" || colKey === "fx2" || colKey === "fxm") {
+                            const v = row[colKey];
+                            if (v < 0) td.classList.add("val-neg");
+                            else if (v > 0) td.classList.add("val-pos");
+                            td.textContent = formatNum(v, dec);
+                        } else if (colKey === "ea") {
+                            if (row.ea === null) {
+                                td.textContent = "—";
+                            } else {
+                                const formatted = formatNum(row.ea, dec);
+                                td.textContent = state.eaMode === "rel_pct" ? formatted + "%" : formatted;
+                            }
+                        } else {
+                            td.textContent = formatNum(row[colKey], dec);
+                        }
+
+                        td.addEventListener("click", () => {
+                            state.selectedRow = rIdx;
+                            state.selectedCol = colKey;
+                            renderMatrix();
+                            updateInspector();
+                            renderGraph();
+                        });
+
+                        tr.appendChild(td);
+                    });
+
+                    el.matrixBody.appendChild(tr);
+                });
+            }
+
+            // Allow clicking column headers too
+            el.matrixTable.querySelectorAll("thead th").forEach((th) => {
+                th.addEventListener("click", () => {
+                    state.selectedCol = th.dataset.col;
+                    renderMatrix();
+                    updateInspector();
+                });
+            });
+
+            function updateTelemetryTiles(converged) {
+                if (!state.steps.length) return;
+                const last = state.steps[state.steps.length - 1];
+                const dec = state.decimals;
+
+                el.tileRoot.textContent = formatNum(last.xm, dec);
+                el.tileResidual.textContent = formatNum(last.absFxm, dec);
+                el.tileError.textContent =
+                    last.ea === null
+                        ? "—"
+                        : state.eaMode === "rel_pct"
+                            ? formatNum(last.ea, dec) + "%"
+                            : formatNum(last.ea, dec);
+
+                el.tileStatus.textContent = converged
+                    ? "CONVERGED (" + state.steps.length + " STEPS)"
+                    : "STOPPED (" + state.steps.length + " STEPS)";
+            }
+
+            /* ----------------------------------------------------------------------
+               8. [02] FORMULA & VALUE INSPECTOR UPDATER
+               ---------------------------------------------------------------------- */
+            function updateInspector() {
+                if (!state.steps.length) return;
+                const rIdx = Math.min(state.selectedRow, state.steps.length - 1);
+                const row = state.steps[rIdx];
+                const prev = rIdx > 0 ? state.steps[rIdx - 1] : null;
+                const col = state.selectedCol;
+                const dec = state.decimals;
+                const modeText =
+                    state.roundMode === "step"
+                        ? "Step-by-Step Round-Off (" + dec + " Decimals)"
+                        : "Full Precision (" + dec + " Decimals Display)";
+
+                el.inspCellTag.textContent = "ROW_" + row.k + "_" + col.toUpperCase();
+
+                const x1s = formatNum(row.x1, dec);
+                const x2s = formatNum(row.x2, dec);
+                const xms = formatNum(row.xm, dec);
+                const fx1s = formatNum(row.fx1, dec);
+                const fx2s = formatNum(row.fx2, dec);
+                const fxms = formatNum(row.fxm, dec);
+
+                if (col === "k") {
+                    el.inspFormulaTag.textContent = "ITERATION_INDEX_K";
+                    el.inspFormulaBox.innerHTML = "<i>k</i> = 0, 1, 2, &hellip;";
+                    el.inspValuesBox.innerHTML = "Current iteration index: <span class=\"highlight-chip\">k = " + row.k + "</span>";
+                    el.inspDerivationText.textContent =
+                        "DERIVATION // Zero-indexed Regula-Falsi step counter tracking bracket refinement (" + modeText + ").";
+                } else if (col === "x1") {
+                    el.inspFormulaTag.textContent = "LOWER_BRACKET_X1";
+                    el.inspFormulaBox.innerHTML =
+                        rIdx === 0
+                            ? "<i>x</i><sub>1</sub> = Initial Lower Guess"
+                            : "<i>x</i><sub>1</sub><sup>(" + row.k + ")</sup> = <i>x</i><sub>m</sub><sup>(" + (row.k - 1) + ")</sup> if <i>f</i>(<i>x</i><sub>1</sub>)&middot;<i>f</i>(<i>x</i><sub>m</sub>) &gt; 0";
+                    el.inspValuesBox.innerHTML = "x<sub>1</sub> = <span class=\"highlight-chip\">" + x1s + "</span>";
+                    el.inspDerivationText.textContent =
+                        rIdx === 0
+                            ? "DERIVATION // User-supplied lower bracket boundary where f(x₁) and f(x₂) have opposite signs."
+                            : "DERIVATION // Updated lower bracket endpoint preserving opposite signs across [x₁, x₂] (" + modeText + ").";
+                } else if (col === "x2") {
+                    el.inspFormulaTag.textContent = "UPPER_BRACKET_X2";
+                    el.inspFormulaBox.innerHTML =
+                        rIdx === 0
+                            ? "<i>x</i><sub>2</sub> = Initial Upper Guess"
+                            : "<i>x</i><sub>2</sub><sup>(" + row.k + ")</sup> = <i>x</i><sub>m</sub><sup>(" + (row.k - 1) + ")</sup> if <i>f</i>(<i>x</i><sub>1</sub>)&middot;<i>f</i>(<i>x</i><sub>m</sub>) &lt; 0";
+                    el.inspValuesBox.innerHTML = "x<sub>2</sub> = <span class=\"highlight-chip\">" + x2s + "</span>";
+                    el.inspDerivationText.textContent =
+                        rIdx === 0
+                            ? "DERIVATION // User-supplied upper bracket boundary where f(x₁) and f(x₂) have opposite signs."
+                            : "DERIVATION // Updated upper bracket endpoint preserving opposite signs across [x₁, x₂] (" + modeText + ").";
+                } else if (col === "xm") {
+                    el.inspFormulaTag.textContent = "SECANT_ROOT_XM";
+                    el.inspFormulaBox.innerHTML =
+                        "<i>x</i><sub>m</sub> = <i>x</i><sub>2</sub> &minus; <i>f</i>(<i>x</i><sub>2</sub>)" +
+                        "<span>[</span><span class=\"frac-inline\"><span class=\"num\"><i>x</i><sub>2</sub> &minus; <i>x</i><sub>1</sub></span>" +
+                        "<span class=\"den\"><i>f</i>(<i>x</i><sub>2</sub>) &minus; <i>f</i>(<i>x</i><sub>1</sub>)</span></span><span>]</span>";
+                    el.inspValuesBox.innerHTML =
+                        "x<sub>m</sub> = " + x2s + " - " + signedParen(row.fx2, dec) +
+                        " [(" + x2s + " - " + x1s + ") / (" + fx2s + " - " + signedParen(row.fx1, dec) + ")] = " +
+                        "<span class=\"highlight-chip\">" + xms + "</span>";
+                    el.inspDerivationText.textContent =
+                        "DERIVATION // Derived from secant line y - f(x2) = [(f(x2)-f(x1))/(x2-x1)](x - x2) evaluated at y = 0 (" + modeText + ").";
+                } else if (col === "fx1") {
+                    el.inspFormulaTag.textContent = "EVAL_F(X1)";
+                    el.inspFormulaBox.innerHTML = "<i>f</i>(<i>x</i><sub>1</sub>) = " + state.normalizedExpr;
+                    el.inspValuesBox.innerHTML =
+                        "f(" + x1s + ") = " + state.normalizedExpr + " = <span class=\"highlight-chip\">" + fx1s + "</span>";
+                    el.inspDerivationText.textContent =
+                        "DERIVATION // Evaluates f(x) at lower bracket x₁ = " + x1s + " (" + modeText + ").";
+                } else if (col === "fx2") {
+                    el.inspFormulaTag.textContent = "EVAL_F(X2)";
+                    el.inspFormulaBox.innerHTML = "<i>f</i>(<i>x</i><sub>2</sub>) = " + state.normalizedExpr;
+                    el.inspValuesBox.innerHTML =
+                        "f(" + x2s + ") = " + state.normalizedExpr + " = <span class=\"highlight-chip\">" + fx2s + "</span>";
+                    el.inspDerivationText.textContent =
+                        "DERIVATION // Evaluates f(x) at upper bracket x₂ = " + x2s + " (" + modeText + ").";
+                } else if (col === "fxm") {
+                    el.inspFormulaTag.textContent = "EVAL_F(XM)";
+                    el.inspFormulaBox.innerHTML = "<i>f</i>(<i>x</i><sub>m</sub>) = " + state.normalizedExpr;
+                    el.inspValuesBox.innerHTML =
+                        "f(" + xms + ") = " + state.normalizedExpr + " = <span class=\"highlight-chip\">" + fxms + "</span>";
+                    el.inspDerivationText.textContent =
+                        "DERIVATION // Evaluates f(x) at root estimate xₘ = " + xms + " to test convergence and sign (" + modeText + ").";
+                } else if (col === "absFxm") {
+                    el.inspFormulaTag.textContent = "RESIDUAL_MAGNITUDE";
+                    el.inspFormulaBox.innerHTML = "|<i>f</i>(<i>x</i><sub>m</sub>)| = abs(<i>f</i>(<i>x</i><sub>m</sub>))";
+                    el.inspValuesBox.innerHTML =
+                        "|" + fxms + "| = <span class=\"highlight-chip\">" + formatNum(row.absFxm, dec) + "</span>";
+                    el.inspDerivationText.textContent =
+                        "DERIVATION // Absolute vertical distance from the x-axis at xₘ = " + xms + " (" + modeText + ").";
+                } else if (col === "ea") {
+                    el.inspFormulaTag.textContent = "APPROX_ERROR_EA";
+                    if (!prev || row.ea === null) {
+                        el.inspFormulaBox.innerHTML = "<i>E</i><sub>a</sub> = N/A at <i>k</i> = 0";
+                        el.inspValuesBox.innerHTML = "Initial iteration k = 0 has no previous estimate: <span class=\"highlight-chip\">—</span>";
+                        el.inspDerivationText.textContent =
+                            "DERIVATION // Approximate error requires two consecutive iterations (starts at k = 1).";
+                    } else if (state.eaMode === "fxm_diff") {
+                        el.inspFormulaBox.innerHTML = "<i>E</i><sub>a</sub> = |<i>f</i>(<i>x</i><sub>m</sub>) &minus; <i>f</i>(<i>x</i><sub>m,prev</sub>)|";
+                        el.inspValuesBox.innerHTML =
+                            "|" + fxms + " - " + signedParen(prev.fxm, dec) + "| = <span class=\"highlight-chip\">" + formatNum(row.ea, dec) + "</span>";
+                        el.inspDerivationText.textContent =
+                            "DERIVATION // Worksheet stopping metric comparing consecutive function residuals (" + modeText + ").";
+                    } else if (state.eaMode === "xm_diff") {
+                        el.inspFormulaBox.innerHTML = "<i>E</i><sub>a</sub> = |<i>x</i><sub>m</sub> &minus; <i>x</i><sub>m,prev</sub>|";
+                        el.inspValuesBox.innerHTML =
+                            "|" + xms + " - " + formatNum(prev.xm, dec) + "| = <span class=\"highlight-chip\">" + formatNum(row.ea, dec) + "</span>";
+                        el.inspDerivationText.textContent =
+                            "DERIVATION // Absolute step difference between consecutive root approximations (" + modeText + ").";
+                    } else {
+                        el.inspFormulaBox.innerHTML = "<i>E</i><sub>a</sub> = |(<i>x</i><sub>m</sub> &minus; <i>x</i><sub>m,prev</sub>) / <i>x</i><sub>m</sub>| &times; 100%";
+                        el.inspValuesBox.innerHTML =
+                            "|(" + xms + " - " + formatNum(prev.xm, dec) + ") / " + xms + "| × 100% = <span class=\"highlight-chip\">" + formatNum(row.ea, dec) + "%</span>";
+                        el.inspDerivationText.textContent =
+                            "DERIVATION // Relative percentage change between consecutive root estimates (" + modeText + ").";
+                    }
+                }
+            }
+
+            /* ----------------------------------------------------------------------
+               9. [04] HIGH-DPI INTERACTIVE SECANT CANVAS ENGINE
+               ---------------------------------------------------------------------- */
+            const PAD = { left: 58, right: 22, top: 22, bottom: 34 };
+
+            function fitGraphViewport() {
+                if (!state.steps.length || !state.compiledRpn) return;
+                const first = state.steps[0];
+                const spanX = Math.max(first.x2 - first.x1, 1e-5);
+                const xMin = first.x1 - spanX * 0.25;
+                const xMax = first.x2 + spanX * 0.25;
+
+                let yMin = Infinity;
+                let yMax = -Infinity;
+                for (let i = 0; i <= 180; i++) {
+                    const x = xMin + (i / 180) * (xMax - xMin);
+                    const y = evalRpn(state.compiledRpn, x);
+                    if (Number.isFinite(y)) {
+                        if (y < yMin) yMin = y;
+                        if (y > yMax) yMax = y;
+                    }
+                }
+                [0, first.fx1, first.fx2].forEach((v) => {
+                    if (Number.isFinite(v)) {
+                        if (v < yMin) yMin = v;
+                        if (v > yMax) yMax = v;
+                    }
+                });
+                if (!Number.isFinite(yMin) || !Number.isFinite(yMax) || yMin === yMax) {
+                    yMin = -5;
+                    yMax = 5;
+                }
+                const padY = (yMax - yMin) * 0.16;
+                state.view = { xMin, xMax, yMin: yMin - padY, yMax: yMax + padY };
+                state.defaultView = { ...state.view };
+            }
+
+            function toScreen(x, y) {
+                const plotW = el.secantCanvas.clientWidth - PAD.left - PAD.right;
+                const plotH = el.secantCanvas.clientHeight - PAD.top - PAD.bottom;
+                const { xMin, xMax, yMin, yMax } = state.view;
+                const px = PAD.left + ((x - xMin) / (xMax - xMin)) * plotW;
+                const py = PAD.top + ((yMax - y) / (yMax - yMin)) * plotH;
+                return { px, py };
+            }
+
+            function toMath(px, py) {
+                const plotW = el.secantCanvas.clientWidth - PAD.left - PAD.right;
+                const plotH = el.secantCanvas.clientHeight - PAD.top - PAD.bottom;
+                const { xMin, xMax, yMin, yMax } = state.view;
+                const x = xMin + ((px - PAD.left) / plotW) * (xMax - xMin);
+                const y = yMax - ((py - PAD.top) / plotH) * (yMax - yMin);
+                return { x, y };
+            }
+
+            function resizeCanvas() {
+                const rect = el.canvasBox.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                el.secantCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+                el.secantCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                renderGraph();
+            }
+
+            function renderGraph() {
+                const w = el.secantCanvas.clientWidth;
+                const h = el.secantCanvas.clientHeight;
+                if (w <= 0 || h <= 0) return;
+
+                const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+                const colors = isDark
+                    ? {
+                        bg: "#0b1324",
+                        grid: "rgba(34, 211, 238, 0.08)",
+                        axis: "rgba(234, 244, 255, 0.35)",
+                        text: "#9fb7d4",
+                        bracket: "rgba(34, 211, 238, 0.12)",
+                        curve: "#38bdf8",
+                        secant: "#fbbf24",
+                        root: "#f87171",
+                        dash: "rgba(159, 183, 212, 0.45)"
+                    }
+                    : {
+                        bg: "#ffffff",
+                        grid: "rgba(14, 116, 144, 0.08)",
+                        axis: "rgba(11, 25, 44, 0.35)",
+                        text: "#486581",
+                        bracket: "rgba(2, 132, 199, 0.08)",
+                        curve: "#2563eb",
+                        secant: "#f59e0b",
+                        root: "#ef4444",
+                        dash: "rgba(72, 101, 129, 0.45)"
+                    };
+
+                const plotW = w - PAD.left - PAD.right;
+                const plotH = h - PAD.top - PAD.bottom;
+
+                ctx.fillStyle = colors.bg;
+                ctx.fillRect(0, 0, w, h);
+
+                const row = state.steps.length ? state.steps[state.selectedRow] : null;
+                if (row) el.hudK.textContent = String(row.k);
+
+                // Shaded bracket band
+                if (row) {
+                    const left = Math.max(PAD.left, Math.min(PAD.left + plotW, toScreen(row.x1, 0).px));
+                    const right = Math.max(PAD.left, Math.min(PAD.left + plotW, toScreen(row.x2, 0).px));
+                    if (right > left) {
+                        ctx.fillStyle = colors.bracket;
+                        ctx.fillRect(left, PAD.top, right - left, plotH);
+                    }
+                }
+
+                // Grid & axis labels
+                const { xMin, xMax, yMin, yMax } = state.view;
+                ctx.strokeStyle = colors.grid;
+                ctx.lineWidth = 1;
+                ctx.font = '11px "JetBrains Mono", monospace';
+                ctx.fillStyle = colors.text;
+
+                const xTicks = 6;
+                ctx.textAlign = "center";
+                ctx.textBaseline = "top";
+                for (let i = 0; i <= xTicks; i++) {
+                    const gx = xMin + (i / xTicks) * (xMax - xMin);
+                    const { px } = toScreen(gx, 0);
+                    ctx.beginPath();
+                    ctx.moveTo(px, PAD.top);
+                    ctx.lineTo(px, PAD.top + plotH);
+                    ctx.stroke();
+                    ctx.fillText(gx.toFixed(3), px, PAD.top + plotH + 8);
+                }
+
+                const yTicks = 5;
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+                for (let i = 0; i <= yTicks; i++) {
+                    const gy = yMin + (i / yTicks) * (yMax - yMin);
+                    const { py } = toScreen(0, gy);
+                    ctx.beginPath();
+                    ctx.moveTo(PAD.left, py);
+                    ctx.lineTo(PAD.left + plotW, py);
+                    ctx.stroke();
+                    ctx.fillText(gy.toFixed(3), PAD.left - 8, py);
+                }
+
+                // Zero axes
+                ctx.strokeStyle = colors.axis;
+                ctx.lineWidth = 1.4;
+                if (yMin <= 0 && yMax >= 0) {
+                    const y0 = toScreen(0, 0).py;
+                    ctx.beginPath();
+                    ctx.moveTo(PAD.left, y0);
+                    ctx.lineTo(PAD.left + plotW, y0);
+                    ctx.stroke();
+                }
+                if (xMin <= 0 && xMax >= 0) {
+                    const x0 = toScreen(0, 0).px;
+                    ctx.beginPath();
+                    ctx.moveTo(x0, PAD.top);
+                    ctx.lineTo(x0, PAD.top + plotH);
+                    ctx.stroke();
+                }
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(PAD.left, PAD.top, plotW, plotH);
+                ctx.clip();
+
+                // Function curve f(x)
+                if (state.compiledRpn) {
+                    ctx.strokeStyle = colors.curve;
+                    ctx.lineWidth = 2.4;
+                    ctx.beginPath();
+                    const samples = Math.max(320, Math.floor(plotW));
+                    let started = false;
+                    for (let i = 0; i <= samples; i++) {
+                        const x = xMin + (i / samples) * (xMax - xMin);
+                        const y = evalRpn(state.compiledRpn, x);
+                        if (!Number.isFinite(y)) {
+                            started = false;
+                            continue;
+                        }
+                        const { px, py } = toScreen(x, y);
+                        if (!started) {
+                            ctx.moveTo(px, py);
+                            started = true;
+                        } else {
+                            ctx.lineTo(px, py);
+                        }
+                    }
+                    ctx.stroke();
+                }
+
+                // Secant chord, dashed drop lines & nodes
+                if (row) {
+                    const p1 = toScreen(row.x1, row.fx1);
+                    const p2 = toScreen(row.x2, row.fx2);
+                    const pm0 = toScreen(row.xm, 0);
+                    const pmf = toScreen(row.xm, row.fxm);
+                    const y0 = toScreen(0, 0).py;
+
+                    ctx.setLineDash([4, 4]);
+                    ctx.strokeStyle = colors.dash;
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(p1.px, y0);
+                    ctx.lineTo(p1.px, p1.py);
+                    ctx.moveTo(p2.px, y0);
+                    ctx.lineTo(p2.px, p2.py);
+                    ctx.moveTo(pm0.px, y0);
+                    ctx.lineTo(pmf.px, pmf.py);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    // Yellow secant chord
+                    ctx.strokeStyle = colors.secant;
+                    ctx.lineWidth = 2.2;
+                    ctx.beginPath();
+                    ctx.moveTo(p1.px, p1.py);
+                    ctx.lineTo(p2.px, p2.py);
+                    ctx.stroke();
+
+                    // Yellow endpoint dots
+                    [p1, p2].forEach((pt) => {
+                        ctx.beginPath();
+                        ctx.arc(pt.px, pt.py, 5, 0, Math.PI * 2);
+                        ctx.fillStyle = colors.secant;
+                        ctx.fill();
+                        ctx.lineWidth = 1.8;
+                        ctx.strokeStyle = colors.bg;
+                        ctx.stroke();
+                    });
+
+                    // Red root dot (xm, 0)
+                    ctx.beginPath();
+                    ctx.arc(pm0.px, pm0.py, 6, 0, Math.PI * 2);
+                    ctx.fillStyle = colors.root;
+                    ctx.fill();
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = "#ffffff";
+                    ctx.stroke();
+                }
+
+                ctx.restore();
+                ctx.strokeStyle = colors.axis;
+                ctx.lineWidth = 1;
+                ctx.strokeRect(PAD.left, PAD.top, plotW, plotH);
+            }
+
+            /* ----------------------------------------------------------------------
+               10. EVENT LISTENERS & INITIALIZATION
+               ---------------------------------------------------------------------- */
+            el.themeBtn.addEventListener("click", () => {
+                const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+                const next = isDark ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", next);
+                el.themeIcon.innerHTML = next === "dark" ? "&#9728;" : "&#9789;";
+                el.themeText.textContent = next === "dark" ? "LIGHT MODE" : "DARK MODE";
+                renderGraph();
+            });
+
+            el.presetSelect.addEventListener("change", () => {
+                const idx = el.presetSelect.value;
+                if (idx === "custom") return;
+                const p = PRESETS[Number(idx)];
+                el.eqInput.value = p.eq;
+                el.x1Input.value = p.x1;
+                el.x2Input.value = p.x2;
+                el.tolInput.value = p.tol;
+                el.decSelect.value = p.dec;
+                computeRegulaFalsi(true);
+            });
+
+            el.sampleBtn.addEventListener("click", () => {
+                sampleCycle = (sampleCycle + 1) % PRESETS.length;
+                el.presetSelect.value = String(sampleCycle);
+                const p = PRESETS[sampleCycle];
+                el.eqInput.value = p.eq;
+                el.x1Input.value = p.x1;
+                el.x2Input.value = p.x2;
+                el.tolInput.value = p.tol;
+                el.decSelect.value = p.dec;
+                computeRegulaFalsi(false);
+                showToast("Loaded sample preset: " + p.eq);
+            });
+
+            el.tokenGrid.addEventListener("click", (e) => {
+                const btn = e.target.closest("[data-tok]");
+                if (!btn) return;
+                const tok = btn.dataset.tok;
+                const start = el.eqInput.selectionStart ?? el.eqInput.value.length;
+                const end = el.eqInput.selectionEnd ?? el.eqInput.value.length;
+                el.eqInput.value = el.eqInput.value.slice(0, start) + tok + el.eqInput.value.slice(end);
+                el.eqInput.focus();
+                el.eqInput.setSelectionRange(start + tok.length, start + tok.length);
+                el.presetSelect.value = "custom";
+                validateBracket();
+            });
+
+            [el.eqInput, el.x1Input, el.x2Input].forEach((inp) => {
+                inp.addEventListener("input", () => {
+                    el.presetSelect.value = "custom";
+                    validateBracket();
+                });
+            });
+
+            el.verifyGuessBtn.addEventListener("click", () => {
+                const ok = validateBracket();
+                if (ok) showToast("Bracket verified: opposite signs confirmed.");
+            });
+
+            el.computeBtn.addEventListener("click", () => computeRegulaFalsi(false));
+            [el.decSelect, el.roundModeSelect, el.eaSelect, el.tolInput].forEach((ctrl) => {
+                ctrl.addEventListener("change", () => computeRegulaFalsi(true));
+            });
+
+            el.copyWorkBtn.addEventListener("click", () => {
+                const formula = el.inspFormulaBox.textContent.replace(/\s+/g, " ").trim();
+                const values = el.inspValuesBox.textContent.replace(/\s+/g, " ").trim();
+                const deriv = el.inspDerivationText.textContent.trim();
+                copyToClipboard(formula + "\n" + values + "\n" + deriv, "Copied formula & substitution work!");
+            });
+
+            el.exportCsvBtn.addEventListener("click", () => {
+                if (!state.steps.length) return;
+                const dec = state.decimals;
+                const header = "k,x1,x2,xm,f(x1),f(x2),f(xm),|f(xm)|,Ea";
+                const lines = state.steps.map((r) =>
+                    [
+                        r.k,
+                        formatNum(r.x1, dec),
+                        formatNum(r.x2, dec),
+                        formatNum(r.xm, dec),
+                        formatNum(r.fx1, dec),
+                        formatNum(r.fx2, dec),
+                        formatNum(r.fxm, dec),
+                        formatNum(r.absFxm, dec),
+                        r.ea === null ? "" : formatNum(r.ea, dec)
+                    ].join(",")
+                );
+                const csv = [header, ...lines].join("\n");
+                const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "mayves_regula_falsi_matrix.csv";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast("Exported mayves_regula_falsi_matrix.csv");
+            });
+
+            /* Graph Controls */
+            el.prevKBtn.addEventListener("click", () => {
+                if (!state.steps.length) return;
+                state.selectedRow = Math.max(0, state.selectedRow - 1);
+                renderMatrix();
+                updateInspector();
+                renderGraph();
+            });
+
+            el.nextKBtn.addEventListener("click", () => {
+                if (!state.steps.length) return;
+                state.selectedRow = Math.min(state.steps.length - 1, state.selectedRow + 1);
+                renderMatrix();
+                updateInspector();
+                renderGraph();
+            });
+
+            function zoomAtCenter(factor) {
+                const { xMin, xMax, yMin, yMax } = state.view;
+                const cx = (xMin + xMax) / 2;
+                const cy = (yMin + yMax) / 2;
+                state.view = {
+                    xMin: cx - (cx - xMin) * factor,
+                    xMax: cx + (xMax - cx) * factor,
+                    yMin: cy - (cy - yMin) * factor,
+                    yMax: cy + (yMax - cy) * factor
+                };
+                renderGraph();
+            }
+
+            el.zoomInBtn.addEventListener("click", () => zoomAtCenter(0.8));
+            el.zoomOutBtn.addEventListener("click", () => zoomAtCenter(1.25));
+            el.fitViewBtn.addEventListener("click", () => {
+                fitGraphViewport();
+                renderGraph();
+            });
+
+            el.savePngBtn.addEventListener("click", () => {
+                const link = document.createElement("a");
+                link.download = "mayves_regula_falsi_secant_graph.png";
+                link.href = el.secantCanvas.toDataURL("image/png");
+                link.click();
+                showToast("Saved graph PNG.");
+            });
+
+            el.canvasBox.addEventListener("wheel", (e) => {
+                e.preventDefault();
+                const rect = el.canvasBox.getBoundingClientRect();
+                const m = toMath(e.clientX - rect.left, e.clientY - rect.top);
+                const factor = e.deltaY < 0 ? 0.85 : 1.18;
+                const { xMin, xMax, yMin, yMax } = state.view;
+                state.view = {
+                    xMin: m.x - (m.x - xMin) * factor,
+                    xMax: m.x + (xMax - m.x) * factor,
+                    yMin: m.y - (m.y - yMin) * factor,
+                    yMax: m.y + (yMax - m.y) * factor
+                };
+                renderGraph();
+            }, { passive: false });
+
+            el.canvasBox.addEventListener("pointerdown", (e) => {
+                state.dragging = true;
+                el.canvasBox.setPointerCapture(e.pointerId);
+                const rect = el.canvasBox.getBoundingClientRect();
+                state.dragStart = {
+                    px: e.clientX - rect.left,
+                    py: e.clientY - rect.top,
+                    ...state.view
+                };
+            });
+
+            el.canvasBox.addEventListener("pointermove", (e) => {
+                const rect = el.canvasBox.getBoundingClientRect();
+                const px = e.clientX - rect.left;
+                const py = e.clientY - rect.top;
+                const coords = toMath(px, py);
+                el.hudX.textContent = coords.x.toFixed(4);
+                el.hudY.textContent = coords.y.toFixed(4);
+
+                if (state.dragging) {
+                    const plotW = el.secantCanvas.clientWidth - PAD.left - PAD.right;
+                    const plotH = el.secantCanvas.clientHeight - PAD.top - PAD.bottom;
+                    const dx = ((px - state.dragStart.px) / plotW) * (state.dragStart.xMax - state.dragStart.xMin);
+                    const dy = ((py - state.dragStart.py) / plotH) * (state.dragStart.yMax - state.dragStart.yMin);
+                    state.view = {
+                        xMin: state.dragStart.xMin - dx,
+                        xMax: state.dragStart.xMax - dx,
+                        yMin: state.dragStart.yMin + dy,
+                        yMax: state.dragStart.yMax + dy
+                    };
+                    renderGraph();
+                }
+            });
+
+            el.canvasBox.addEventListener("pointerup", (e) => {
+                state.dragging = false;
+                try {
+                    el.canvasBox.releasePointerCapture(e.pointerId);
+                } catch (_) { }
+            });
+
+            /* ----------------------------------------------------------------------
+               11. DESKTOP SOFTWARE PACKAGING, PRINT REPORT & KEYBOARD SHORTCUTS
+               ---------------------------------------------------------------------- */
+            let deferredInstallPrompt = null;
+
+            function initWebManifest() {
+                try {
+                    const manifestObj = {
+                        name: "MAYVES v1.0 — Regula-Falsi Numerical Solver",
+                        short_name: "MAYVES v1.0",
+                        start_url: ".",
+                        display: "standalone",
+                        background_color: "#060b16",
+                        theme_color: "#0284c7",
+                        icons: [
+                            {
+                                src: document.querySelector('link[rel="icon"]').href,
+                                sizes: "512x512",
+                                type: "image/svg+xml"
+                            }
+                        ]
+                    };
+                    const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+                    const manifestLink = document.getElementById("appManifest");
+                    if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+                } catch (_) { }
+            }
+
+            window.addEventListener("beforeinstallprompt", (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+            });
+
+            el.installAppBtn.addEventListener("click", async () => {
+                if (deferredInstallPrompt) {
+                    deferredInstallPrompt.prompt();
+                    await deferredInstallPrompt.userChoice;
+                    deferredInstallPrompt = null;
+                    return;
+                }
+                el.installModal.classList.add("open");
+            });
+
+            el.closeInstallModalBtn.addEventListener("click", () => {
+                el.installModal.classList.remove("open");
+            });
+
+            el.installModal.addEventListener("click", (e) => {
+                if (e.target === el.installModal) {
+                    el.installModal.classList.remove("open");
+                }
+            });
+
+            el.copyExeSnippetBtn.addEventListener("click", () => {
+                copyToClipboard(el.exeSnippetBox.textContent, "Copied Electron .exe build configuration!");
+            });
+
+            el.printReportBtn.addEventListener("click", () => {
+                window.print();
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                    e.preventDefault();
+                    computeRegulaFalsi(false);
+                    return;
+                }
+                if (e.key === "Escape" && el.installModal.classList.contains("open")) {
+                    el.installModal.classList.remove("open");
+                    return;
+                }
+                const tag = document.activeElement ? document.activeElement.tagName : "";
+                if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+
+                if (e.key === "ArrowLeft" && state.steps.length) {
+                    state.selectedRow = Math.max(0, state.selectedRow - 1);
+                    renderMatrix();
+                    updateInspector();
+                    renderGraph();
+                } else if (e.key === "ArrowRight" && state.steps.length) {
+                    state.selectedRow = Math.min(state.steps.length - 1, state.selectedRow + 1);
+                    renderMatrix();
+                    updateInspector();
+                    renderGraph();
+                }
+            });
+
+            window.addEventListener("resize", resizeCanvas);
+            window.addEventListener("load", () => {
+                initWebManifest();
+                resizeCanvas();
+                computeRegulaFalsi(true);
+            });
+        })();
+    </script>
+</body>
+</html>
